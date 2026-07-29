@@ -429,10 +429,22 @@
 
         let teams = JSON.parse(JSON.stringify(BOTE_LEAGUE_PRESET));
         let draftResult = [];
+        let lastDraftRun = null;
         let currentRevealIndex = -1;
         let isMuted = true;
         let audioCtx = null;
         let lotterySpots = 1;
+
+        function saveLastDraftRun(result) {
+            const runData = {
+                result: result,
+                timestamp: new Date().toLocaleString()
+            };
+            lastDraftRun = runData;
+            try {
+                localStorage.setItem('bote_last_draft_run', JSON.stringify(runData));
+            } catch (e) { }
+        }
 
         // Restore from LocalStorage if available (defaulting to 1 randomized pick on refresh)
         function loadState() {
@@ -440,6 +452,12 @@
             if (savedTeams) {
                 try { teams = JSON.parse(savedTeams); } catch (e) { }
             }
+            try {
+                const savedRun = localStorage.getItem('bote_last_draft_run');
+                if (savedRun) {
+                    lastDraftRun = JSON.parse(savedRun);
+                }
+            } catch (e) { }
             lotterySpots = 1;
             saveState();
         }
@@ -639,6 +657,7 @@
 
             renderDraftBoard();
             triggerBallChaos();
+            saveLastDraftRun(draftResult);
         }
 
         function triggerPickConfetti(teamColor, isFirstPick) {
@@ -1016,16 +1035,19 @@
         }
 
         function copyResultsToClipboard() {
-            if (!draftResult || draftResult.length === 0) {
+            const activeResult = (draftResult && draftResult.length > 0) ? draftResult : (lastDraftRun ? lastDraftRun.result : null);
+            const activeTimestamp = (lastDraftRun && lastDraftRun.timestamp) ? lastDraftRun.timestamp : new Date().toLocaleString();
+
+            if (!activeResult || activeResult.length === 0) {
                 alert("Please run the draft lottery first!");
                 return;
             }
+
             let text = "OFFICIAL DRAFT LOTTERY RESULTS\n\n";
-            draftResult.forEach((t, i) => {
+            activeResult.forEach((t, i) => {
                 text += `Pick #${i + 1}: ${t.name}\n`;
             });
-            const timestamp = new Date().toLocaleString();
-            text += `\nSimulated: ${timestamp}`;
+            text += `\nSimulated: ${activeTimestamp}`;
             text += "\nDraft Lottery Simulator";
 
             navigator.clipboard.writeText(text).then(() => {
