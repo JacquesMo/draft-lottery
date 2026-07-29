@@ -52,29 +52,98 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
 
+        :root {
+            --bg-overlay-top: rgba(248, 250, 252, 0.90);
+            --bg-overlay-bottom: rgba(241, 245, 249, 0.97);
+            --glass-bg: rgba(255, 255, 255, 0.88);
+            --glass-border: rgba(203, 213, 225, 0.8);
+            --glass-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
+            --text-heading: #0f172a;
+            --text-muted: #475569;
+            --text-subtle: #64748b;
+            --card-sub-bg: rgba(241, 245, 249, 0.85);
+            --card-sub-border: rgba(203, 213, 225, 0.7);
+            --btn-primary-bg: #0f172a;
+            --btn-primary-text: #ffffff;
+            --btn-primary-hover: #1e293b;
+            --btn-sec-bg: #f1f5f9;
+            --btn-sec-hover: #e2e8f0;
+            --btn-sec-text: #1e293b;
+            --input-bg: #ffffff;
+            --input-border: #cbd5e1;
+            --input-text: #0f172a;
+            --envelope-bg: rgba(241, 245, 249, 0.85);
+            --envelope-border: rgba(203, 213, 225, 0.8);
+            --revealed-bg: #ffffff;
+            --revealed-border: rgba(203, 213, 225, 0.9);
+            --sideline-color: rgba(15, 23, 42, 0.12);
+            --badge-bg: #e2e8f0;
+            --badge-text: #334155;
+            --drum-bg: rgba(255, 255, 255, 0.85);
+            --tab-bg: rgba(255, 255, 255, 0.75);
+            --tab-active-bg: #0f172a;
+            --tab-active-text: #ffffff;
+            --tab-inactive-text: #475569;
+        }
+
+        body.dark-mode {
+            --bg-overlay-top: rgba(11, 15, 25, 0.88);
+            --bg-overlay-bottom: rgba(7, 10, 18, 0.96);
+            --glass-bg: rgba(15, 23, 42, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.6);
+            --text-heading: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-subtle: #64748b;
+            --card-sub-bg: rgba(255, 255, 255, 0.05);
+            --card-sub-border: rgba(255, 255, 255, 0.1);
+            --btn-primary-bg: #ffffff;
+            --btn-primary-text: #0f172a;
+            --btn-primary-hover: #f1f5f9;
+            --btn-sec-bg: rgba(255, 255, 255, 0.1);
+            --btn-sec-hover: rgba(255, 255, 255, 0.15);
+            --btn-sec-text: #f8fafc;
+            --input-bg: rgba(11, 15, 25, 0.85);
+            --input-border: rgba(255, 255, 255, 0.15);
+            --input-text: #ffffff;
+            --envelope-bg: rgba(15, 23, 42, 0.4);
+            --envelope-border: rgba(255, 255, 255, 0.08);
+            --revealed-bg: rgba(11, 15, 25, 0.95);
+            --revealed-border: rgba(255, 255, 255, 0.12);
+            --sideline-color: rgba(255, 255, 255, 0.15);
+            --badge-bg: rgba(255, 255, 255, 0.1);
+            --badge-text: #cbd5e1;
+            --drum-bg: rgba(11, 15, 25, 0.6);
+            --tab-bg: rgba(11, 15, 25, 0.5);
+            --tab-active-bg: rgba(255, 255, 255, 0.15);
+            --tab-active-text: #ffffff;
+            --tab-inactive-text: #94a3b8;
+        }
+
         body {
-            /* High-res Unsplash football background with dark blue-tinted overlay for modern UI contrast */
             background-image:
-                linear-gradient(to bottom, rgba(11, 15, 25, 0.85), rgba(7, 10, 18, 0.95)),
+                linear-gradient(to bottom, var(--bg-overlay-top), var(--bg-overlay-bottom)),
                 url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
+            color: var(--text-heading);
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         /* Modern Glass Card */
         .glass-card {
-            background: var(--tw-colors-surface-900);
+            background: var(--glass-bg);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--tw-colors-surface-100);
-            box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.5);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
         }
 
         .glass-card-hover:hover {
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.7), 0 0 20px rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 0 20px rgba(16, 185, 129, 0.15);
         }
 
         /* Sidelines */
@@ -90,8 +159,8 @@
 
         .sideline-left {
             left: 0;
-            border-right: 2px solid white;
-            background-image: repeating-linear-gradient(to bottom, transparent, transparent 40px, white 40px, white 42px);
+            border-right: 2px solid var(--sideline-color);
+            background-image: repeating-linear-gradient(to bottom, transparent, transparent 40px, var(--sideline-color) 40px, var(--sideline-color) 42px);
             background-size: 15px 100%;
             background-position: right;
             background-repeat: no-repeat;
@@ -99,8 +168,8 @@
 
         .sideline-right {
             right: 0;
-            border-left: 2px solid white;
-            background-image: repeating-linear-gradient(to bottom, transparent, transparent 40px, white 40px, white 42px);
+            border-left: 2px solid var(--sideline-color);
+            background-image: repeating-linear-gradient(to bottom, transparent, transparent 40px, var(--sideline-color) 40px, var(--sideline-color) 42px);
             background-size: 15px 100%;
             background-position: left;
             background-repeat: no-repeat;
@@ -108,14 +177,11 @@
 
         /* Pulse animation */
         @keyframes subtleGlow {
-
-            0%,
-            100% {
-                box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
             }
-
             50% {
-                box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+                box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
             }
         }
 
@@ -134,12 +200,12 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(100, 116, 139, 0.3);
             border-radius: 10px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(100, 116, 139, 0.5);
         }
 
         /* Hide number input spinners */
@@ -166,24 +232,29 @@
                         <i class="fa-solid fa-football text-xl"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-3">
+                        <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3">
                             Draft Lottery
                             <span
-                                class="text-[10px] uppercase font-bold px-2 py-1 rounded-md bg-surface-100 text-slate-300 border border-surface-50">PRO
+                                class="text-[10px] uppercase font-bold px-2 py-1 rounded-md bg-slate-200 dark:bg-surface-100 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-surface-50">PRO
                                 SIMULATOR</span>
                         </h1>
-                        <p class="text-sm text-slate-400 font-medium">Weighted Probability Engine</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 font-medium">Weighted Probability Engine</p>
                     </div>
                 </div>
 
                 <div class="flex items-center space-x-3">
+                    <button id="themeToggleBtn" onclick="toggleTheme()"
+                        class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-surface-50 dark:hover:bg-surface-100 border border-slate-200 dark:border-surface-100 text-slate-800 dark:text-slate-300 text-sm font-semibold flex items-center gap-2 transition-all">
+                        <i id="themeIcon" class="fa-solid fa-sun text-amber-500"></i>
+                        <span id="themeStatusText" class="hidden sm:inline">Light</span>
+                    </button>
                     <button id="shareBtn" onclick="copyResultsToClipboard()"
-                        class="px-4 py-2 rounded-xl bg-surface-50 hover:bg-surface-100 border border-surface-100 text-slate-300 text-sm font-semibold flex items-center gap-2 transition-all">
+                        class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-surface-50 dark:hover:bg-surface-100 border border-slate-200 dark:border-surface-100 text-slate-800 dark:text-slate-300 text-sm font-semibold flex items-center gap-2 transition-all">
                         <i class="fa-solid fa-share-nodes"></i>
                         <span id="shareBtnText" class="hidden sm:inline">Share Order</span>
                     </button>
                     <button id="audioToggleBtn" onclick="toggleAudio()"
-                        class="px-4 py-2 rounded-xl bg-surface-50 hover:bg-surface-100 border border-surface-100 text-slate-300 text-sm font-semibold flex items-center gap-2 transition-all">
+                        class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-surface-50 dark:hover:bg-surface-100 border border-slate-200 dark:border-surface-100 text-slate-800 dark:text-slate-300 text-sm font-semibold flex items-center gap-2 transition-all">
                         <i id="audioIcon" class="fa-solid fa-volume-xmark"></i>
                         <span id="audioStatusText" class="hidden sm:inline">Muted</span>
                     </button>
@@ -1178,7 +1249,38 @@
             }
         });
 
+        let isDarkMode = false;
+
+        function loadTheme() {
+            const saved = localStorage.getItem('bote_draft_theme');
+            isDarkMode = (saved === 'dark');
+            applyTheme();
+        }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            applyTheme();
+        }
+
+        function applyTheme() {
+            const body = document.body;
+            const icon = document.getElementById("themeIcon");
+            const text = document.getElementById("themeStatusText");
+
+            if (isDarkMode) {
+                body.classList.add("dark-mode");
+                if (icon) icon.className = "fa-solid fa-moon text-indigo-400";
+                if (text) text.innerText = "Dark";
+            } else {
+                body.classList.remove("dark-mode");
+                if (icon) icon.className = "fa-solid fa-sun text-amber-500";
+                if (text) text.innerText = "Light";
+            }
+            localStorage.setItem('bote_draft_theme', isDarkMode ? 'dark' : 'light');
+        }
+
         window.onload = function () {
+            loadTheme();
             loadState();
             updateTeamCountBadge();
             renderDraftBoard();
