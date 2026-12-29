@@ -28,15 +28,21 @@ const QUESTIONS_SHEET_NAME = 'Questions';
 const SETTINGS_SHEET_NAME = 'Settings';
 
 const DEFAULT_SETTINGS = {
-  seasonLabel: 'FLDL Championship Week',
-  eventTitle: 'Finals Opening Night: Media Day',
-  eventDate: 'Live Press Session • Pre-Finals Sitdown',
+  seasonLabel: 'Farhiless Dynasty • Season VIII Finals (2026)',
+  eventTitle: 'Finals Opening Night: The Amonarchy vs. Tetty Beyda',
+  eventDate: 'Week 17 Championship Sitdown • Pre-Kickoff Media Day',
   submissionsOpen: 'true',
-  teamAName: 'Flint Tropics',
-  teamARecord: '11-3 • #1 Seed',
-  teamAColor: '#0f766e',
-  teamBName: 'Lebron Toon Squad',
-  teamBRecord: '10-4 • #2 Seed',
+  teamAName: 'The Amonarchy',
+  teamAManagers: 'vallaham',
+  teamARecord: '10-4 • #2 Seed • 2,051.1 PF',
+  teamANote: "3x FLDL Champ ('21, '22, '24) • 5th Finals Appearance",
+  teamAAvatar: '',
+  teamAColor: '#1d4ed8',
+  teamBName: 'Tetty Beyda',
+  teamBManagers: 'jacques & RalphShamah',
+  teamBRecord: '8-6 • #5 Seed • 1,878.3 PF',
+  teamBNote: '1st Finals Appearance • Survived #1 Quez 135.84–135.50',
+  teamBAvatar: 'https://sleepercdn.com/uploads/f441204f7286bb64447b363ef36cd11d.jpg',
   teamBColor: '#c2410c'
 };
 
@@ -293,7 +299,7 @@ function saveSettings_(updates) {
   const allowedKeys = Object.keys(DEFAULT_SETTINGS);
   allowedKeys.forEach(function (key) {
     if (Object.prototype.hasOwnProperty.call(updates, key)) {
-      current[key] = String(updates[key]).slice(0, 140);
+      current[key] = String(updates[key]).slice(0, 300);
     }
   });
 
