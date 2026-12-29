@@ -22,7 +22,7 @@
  * ============================================================================
  */
 
-const ADMIN_PASSCODE = 'fldl2026'; // <-- CHANGE THIS BEFORE DEPLOYING!
+const ADMIN_PASSCODE = 'top3ppr'; // <-- CHANGE THIS BEFORE DEPLOYING!
 
 const QUESTIONS_SHEET_NAME = 'Questions';
 const SETTINGS_SHEET_NAME = 'Settings';
