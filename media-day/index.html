@@ -78,6 +78,26 @@
     .live-pulse {
       animation: liveDot 1.8s infinite ease-in-out;
     }
+
+    /* Custom sleek dark scrollbar for Podium Queue side column */
+    .podium-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+    .podium-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.7);
+    }
+    .podium-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.5);
+      border-radius: 9999px;
+    }
+    .podium-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 158, 11, 0.75);
+    }
+
+    .question-drag-over {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    }
   </style>
 </head>
 
@@ -196,7 +216,8 @@
           <a href="#media-day-desk"
             class="px-3 py-1.5 rounded-sm text-press-red hover:bg-red-50 transition-colors inline-flex items-center gap-1.5">
             <i class="fa-solid fa-microphone-lines"></i>
-            Finals Media Day
+            <span>Finals Media Day</span>
+            <span class="px-1.5 py-0.5 rounded bg-press-red text-white text-[10px] font-display tracking-wider">THU 4 PM</span>
           </a>
           <button onclick="filterCategory('Finals Preview')" data-cat="Finals Preview"
             class="nav-cat-btn px-3 py-1.5 rounded-sm text-stone-700 hover:bg-stone-200/70 transition-colors">
@@ -305,8 +326,8 @@
           </div>
         </div>
 
-        <!-- Filter & Search Controls -->
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <!-- Filter, Reorder Presets & Search Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div class="flex flex-wrap items-center gap-2">
             <select id="adminTargetFilter" onchange="renderAdminQuestions()"
               class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400">
@@ -323,6 +344,24 @@
               <option value="starred">Starred / Must-Ask</option>
               <option value="asked">Already Asked</option>
             </select>
+
+            <div class="hidden sm:block h-4 w-px bg-slate-700 mx-1"></div>
+
+            <button type="button" onclick="autoSortQuestions('starred')"
+              title="Put Starred questions at the top and Asked questions at the bottom"
+              class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-amber-300 transition-colors">
+              <i class="fa-solid fa-star mr-1"></i>Starred First
+            </button>
+            <button type="button" onclick="autoSortQuestions('recipient')"
+              title="Group questions by Both Finalists, then Podium A, then Podium B"
+              class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-300 transition-colors">
+              <i class="fa-solid fa-layer-group mr-1"></i>Group by Team
+            </button>
+            <button type="button" onclick="resetQuestionOrder()"
+              title="Reset back to newest submitted order"
+              class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-400 hover:text-white transition-colors">
+              Reset Order
+            </button>
           </div>
 
           <div class="flex items-center gap-2 flex-1 sm:flex-initial sm:w-72">
@@ -333,6 +372,11 @@
                 class="w-full bg-slate-800 border border-slate-700 rounded pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
             </div>
           </div>
+        </div>
+
+        <div class="mb-3 text-[11px] text-slate-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-grip-vertical text-slate-500"></i>
+          <span>Drag cards or use the <strong>&uarr; / &darr;</strong> arrows to set your broadcast order before opening <strong>Live Podium View</strong>.</span>
         </div>
 
         <!-- Questions List Container -->
@@ -523,9 +567,9 @@
               Farhiless Dynasty • Season VIII Finals (2026)
             </span>
           </div>
-          <div class="flex items-center gap-2 text-xs text-slate-300">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-amber-500/15 border border-amber-400/40 text-xs font-bold uppercase tracking-wider text-amber-300">
             <i class="fa-regular fa-calendar-check text-amber-400"></i>
-            <span id="heroEventDate">Week 17 Championship Sitdown • Pre-Kickoff Media Day</span>
+            <span id="heroEventDate">Media Day Live • Thursday at 4:00 PM</span>
           </div>
         </div>
 
@@ -534,9 +578,15 @@
           <!-- Left 7 Cols: Matchup Podium + Head-to-Head + Live Sealed Counter -->
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-stone-50/80 to-white">
             <div>
-              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-press-red mb-2">
-                <i class="fa-solid fa-microphone-lines"></i>
-                <span>Pre-Finals Press Conference</span>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-press-red">
+                  <i class="fa-solid fa-microphone-lines"></i>
+                  <span>Pre-Finals Press Conference</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-red-50 border border-red-200 text-press-red text-[11px] font-bold uppercase tracking-wider">
+                  <i class="fa-regular fa-clock"></i>
+                  <span>Thursday • 4:00 PM</span>
+                </span>
               </div>
 
               <h2 id="heroEventTitle" class="font-serif font-bold text-3xl sm:text-4xl text-ink-950 leading-tight">
@@ -962,47 +1012,95 @@
   <!-- ====================================================================
        MODAL 3: LIVE PODIUM / TELEPROMPTER PRESENTATION MODE (ADMIN ONLY)
        ==================================================================== -->
-  <div id="podiumModal" class="hidden fixed inset-0 z-50 bg-ink-950 text-white flex flex-col justify-between p-6 sm:p-12">
-    <div class="max-w-5xl w-full mx-auto flex items-center justify-between border-b border-slate-800 pb-4">
+  <div id="podiumModal" class="hidden fixed inset-0 z-50 bg-ink-950 text-white flex flex-col overflow-hidden">
+    <!-- Top Broadcast Header -->
+    <div class="px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-950/90 shrink-0">
       <div class="flex items-center gap-3">
         <span class="px-2.5 py-1 bg-press-red text-white font-display font-bold uppercase tracking-widest text-xs">
           Live Podium Mode
         </span>
-        <span id="podiumCounterLabel" class="text-sm text-slate-400 font-mono">Question 1 of 1</span>
+        <span id="podiumCounterLabel" class="text-sm text-slate-300 font-mono">Question 1 of 1</span>
+        <span id="podiumProgressBadge" class="hidden sm:inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 font-mono">
+          0 Asked
+        </span>
       </div>
-      <button onclick="closePodiumMode()"
-        class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold uppercase tracking-wider">
-        Exit Podium <i class="fa-solid fa-xmark ml-1"></i>
-      </button>
-    </div>
 
-    <div class="max-w-4xl w-full mx-auto my-auto py-8 text-center">
-      <div id="podiumTargetBadge"
-        class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-display font-bold uppercase tracking-widest text-sm mb-6">
-        FOR BOTH FINALISTS
-      </div>
-      <blockquote id="podiumQuestionText"
-        class="font-serif text-3xl sm:text-5xl font-bold leading-snug text-white">
-      </blockquote>
-      <div id="podiumReporterByline" class="mt-8 text-base text-slate-400 font-serif italic"></div>
-      <div id="podiumAskedBadge" class="mt-4 text-xs font-bold uppercase tracking-widest text-emerald-400 hidden">
-        <i class="fa-solid fa-circle-check mr-1"></i> Marked as Asked
+      <div class="flex items-center gap-2">
+        <button id="togglePodiumQueueBtn" onclick="togglePodiumSidebar()"
+          class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+          <i class="fa-solid fa-table-columns mr-1"></i>
+          <span id="togglePodiumQueueLabel">Hide Queue</span>
+        </button>
+        <button onclick="closePodiumMode()"
+          class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold uppercase tracking-wider">
+          Exit Podium <i class="fa-solid fa-xmark ml-1"></i>
+        </button>
       </div>
     </div>
 
-    <div class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5">
-      <button onclick="stepPodium(-1)"
-        class="px-5 py-2.5 rounded bg-slate-800 hover:bg-slate-700 font-bold text-xs uppercase tracking-wider">
-        &larr; Previous
-      </button>
-      <button id="podiumMarkAskedBtn" onclick="toggleCurrentPodiumAsked()"
-        class="px-6 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider">
-        Mark Question as Asked
-      </button>
-      <button onclick="stepPodium(1)"
-        class="px-5 py-2.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider">
-        Next Question &rarr;
-      </button>
+    <!-- Split Workspace: Main Podium Stage + Scrollable Side Queue -->
+    <div class="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
+
+      <!-- Left / Center Main Stage -->
+      <div class="flex-1 min-h-0 flex flex-col justify-between p-6 sm:p-10 overflow-y-auto">
+        <div class="max-w-4xl w-full mx-auto my-auto py-6 text-center">
+          <div id="podiumTargetBadge"
+            class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-display font-bold uppercase tracking-widest text-sm mb-6">
+            FOR BOTH FINALISTS
+          </div>
+          <blockquote id="podiumQuestionText"
+            class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold leading-snug text-white">
+          </blockquote>
+          <div id="podiumReporterByline" class="mt-8 text-base text-slate-400 font-serif italic"></div>
+          <div id="podiumAskedBadge" class="mt-4 text-xs font-bold uppercase tracking-widest text-emerald-400 hidden">
+            <i class="fa-solid fa-circle-check mr-1"></i> Marked as Asked
+          </div>
+        </div>
+
+        <div class="max-w-4xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 pt-5 shrink-0">
+          <button onclick="stepPodium(-1)"
+            class="px-5 py-2.5 rounded bg-slate-800 hover:bg-slate-700 font-bold text-xs uppercase tracking-wider">
+            &larr; Previous
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="podiumStarBtn" onclick="toggleCurrentPodiumStar()"
+              title="Toggle Star"
+              class="px-3.5 py-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs uppercase tracking-wider border border-slate-700">
+              <i class="fa-solid fa-star"></i>
+            </button>
+            <button id="podiumMarkAskedBtn" onclick="toggleCurrentPodiumAsked()"
+              class="px-6 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider">
+              Mark Question as Asked
+            </button>
+          </div>
+          <button onclick="stepPodium(1)"
+            class="px-5 py-2.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider">
+            Next Question &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side Column: Independent Scrollable Question Previews -->
+      <aside id="podiumSidebar"
+        class="w-full md:w-80 lg:w-96 border-t md:border-t-0 md:border-l border-slate-800 bg-slate-900/90 flex flex-col min-h-0 max-h-60 md:max-h-none shrink-0">
+        <div class="p-3.5 border-b border-slate-800 shrink-0 space-y-2.5 bg-slate-900">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
+              <i class="fa-solid fa-list-ol mr-1"></i>Question Queue
+            </span>
+            <span id="podiumQueueCountLabel" class="text-[11px] text-slate-400 font-mono">0 items</span>
+          </div>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 text-[11px]"></i>
+            <input id="podiumSidebarSearch" type="text" oninput="renderPodiumSidebar()"
+              placeholder="Jump / filter previews..."
+              class="w-full bg-slate-950 border border-slate-800 rounded pl-7 pr-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <!-- Dedicated Scrollbar Container -->
+        <div id="podiumQueueList" class="flex-1 overflow-y-auto podium-scroll divide-y divide-slate-800/80"></div>
+      </aside>
     </div>
   </div>
 
@@ -1037,8 +1135,8 @@
   <!-- ====================================================================
        SCRIPTS: CONFIG, ARTICLES & APP CONTROLLER
        ==================================================================== -->
-  <script src="./config.js?v=8"></script>
-  <script src="./articles.js?v=8"></script>
+  <script src="./config.js?v=9"></script>
+  <script src="./articles.js?v=9"></script>
   <script>
     /* ======================================================================
        STATE & CONFIGURATION
@@ -1057,10 +1155,14 @@
     let activeCategory = 'ALL';
 
     // Admin session state (kept in memory / sessionStorage only)
+    const CUSTOM_ORDER_STORAGE_KEY = 'fldl_custom_question_order';
     let adminPasscode = sessionStorage.getItem('fldl_admin_passcode') || '';
+    let serverAdminQuestions = [];
     let adminQuestions = [];
+    let draggedQuestionId = null;
     let podiumQuestions = [];
     let podiumIndex = 0;
+    let podiumSidebarVisible = true;
 
     /* ======================================================================
        INITIALIZATION
@@ -1452,9 +1554,13 @@
         `${totalQuestionsCount} ${totalQuestionsCount === 1 ? 'Question' : 'Questions'}`;
 
       const s = currentSettings;
+      const effectiveEventDate =
+        (!s.eventDate || s.eventDate === 'Week 17 Championship Sitdown • Pre-Kickoff Media Day')
+          ? 'Media Day Live • Thursday at 4:00 PM'
+          : s.eventDate;
       document.getElementById('heroSeasonLabel').textContent = s.seasonLabel;
       document.getElementById('heroEventTitle').textContent = s.eventTitle;
-      document.getElementById('heroEventDate').textContent = s.eventDate;
+      document.getElementById('heroEventDate').textContent = effectiveEventDate;
 
       document.getElementById('displayTeamAName').textContent = s.teamAName;
       document.getElementById('displayTeamAManagers').textContent = s.teamAManagers ? `GM: ${s.teamAManagers}` : '';
@@ -1849,12 +1955,137 @@
     }
 
     function applyAdminState(res) {
-      adminQuestions = res.questions || [];
+      serverAdminQuestions = [...(res.questions || [])];
+      adminQuestions = applySavedOrderToQuestions(serverAdminQuestions);
       if (res.settings) {
         currentSettings = Object.assign({}, CFG.defaultSettings, res.settings);
       }
       updatePublicUI(res.totalQuestions);
       populateAdminSettingsForm();
+      renderAdminQuestions();
+    }
+
+    function getSavedOrderIds() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(CUSTOM_ORDER_STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCurrentOrderIds() {
+      const ids = adminQuestions.map(q => q.id);
+      localStorage.setItem(CUSTOM_ORDER_STORAGE_KEY, JSON.stringify(ids));
+    }
+
+    function applySavedOrderToQuestions(list) {
+      const savedIds = getSavedOrderIds();
+      if (!savedIds.length) return [...list];
+      const rankMap = new Map();
+      savedIds.forEach((id, idx) => rankMap.set(id, idx));
+      const ordered = [];
+      const unranked = [];
+      list.forEach(item => {
+        if (rankMap.has(item.id)) ordered.push(item);
+        else unranked.push(item);
+      });
+      ordered.sort((a, b) => rankMap.get(a.id) - rankMap.get(b.id));
+      return [...ordered, ...unranked];
+    }
+
+    function moveQuestionInOrder(questionId, direction) {
+      // Move relative to currently visible filtered list so up/down works intuitively even when filtered
+      const visible = getFilteredAdminQuestions();
+      const visIdx = visible.findIndex(q => q.id === questionId);
+      if (visIdx === -1) return;
+
+      if (direction === 'top') {
+        const fullIdx = adminQuestions.findIndex(q => q.id === questionId);
+        if (fullIdx <= 0) return;
+        const [item] = adminQuestions.splice(fullIdx, 1);
+        adminQuestions.unshift(item);
+      } else {
+        const targetVisIdx = direction === 'up' ? visIdx - 1 : visIdx + 1;
+        if (targetVisIdx < 0 || targetVisIdx >= visible.length) return;
+        const neighborId = visible[targetVisIdx].id;
+        const idxA = adminQuestions.findIndex(q => q.id === questionId);
+        const idxB = adminQuestions.findIndex(q => q.id === neighborId);
+        if (idxA === -1 || idxB === -1) return;
+        const tmp = adminQuestions[idxA];
+        adminQuestions[idxA] = adminQuestions[idxB];
+        adminQuestions[idxB] = tmp;
+      }
+
+      saveCurrentOrderIds();
+      renderAdminQuestions();
+    }
+
+    function handleQuestionDragStart(event, id) {
+      draggedQuestionId = id;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', id);
+      event.currentTarget.classList.add('opacity-40');
+    }
+
+    function handleQuestionDragEnd(event) {
+      draggedQuestionId = null;
+      event.currentTarget.classList.remove('opacity-40');
+      document.querySelectorAll('.question-drag-over').forEach(el => el.classList.remove('question-drag-over'));
+    }
+
+    function handleQuestionDragOver(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      event.currentTarget.classList.add('question-drag-over');
+    }
+
+    function handleQuestionDragLeave(event) {
+      event.currentTarget.classList.remove('question-drag-over');
+    }
+
+    function handleQuestionDrop(event, targetId) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('question-drag-over');
+      const sourceId = draggedQuestionId || event.dataTransfer.getData('text/plain');
+      if (!sourceId || sourceId === targetId) return;
+
+      const fromIdx = adminQuestions.findIndex(q => q.id === sourceId);
+      const toIdx = adminQuestions.findIndex(q => q.id === targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
+
+      const [moved] = adminQuestions.splice(fromIdx, 1);
+      adminQuestions.splice(toIdx, 0, moved);
+      saveCurrentOrderIds();
+      renderAdminQuestions();
+    }
+
+    function autoSortQuestions(mode) {
+      if (!adminQuestions.length) return;
+      if (mode === 'starred') {
+        adminQuestions.sort((a, b) => {
+          if (a.asked !== b.asked) return a.asked ? 1 : -1;
+          if (a.starred !== b.starred) return a.starred ? -1 : 1;
+          return 0;
+        });
+      } else if (mode === 'recipient') {
+        const orderMap = { both: 0, teamA: 1, teamB: 2 };
+        adminQuestions.sort((a, b) => {
+          if (a.asked !== b.asked) return a.asked ? 1 : -1;
+          const oa = orderMap[a.targetKey] ?? 9;
+          const ob = orderMap[b.targetKey] ?? 9;
+          if (oa !== ob) return oa - ob;
+          if (a.starred !== b.starred) return a.starred ? -1 : 1;
+          return 0;
+        });
+      }
+      saveCurrentOrderIds();
+      renderAdminQuestions();
+    }
+
+    function resetQuestionOrder() {
+      localStorage.removeItem(CUSTOM_ORDER_STORAGE_KEY);
+      adminQuestions = [...serverAdminQuestions];
       renderAdminQuestions();
     }
 
@@ -1921,7 +2152,7 @@
         return;
       }
 
-      container.innerHTML = filtered.map(q => {
+      container.innerHTML = filtered.map((q, visIdx) => {
         let badgeClass = 'bg-sky-500/15 text-sky-300 border-sky-500/30';
         let badgeText = 'Both Finalists';
         if (q.targetKey === 'teamA') {
@@ -1932,11 +2163,24 @@
           badgeText = s.teamBName || q.targetLabel;
         }
 
+        const overallPos = adminQuestions.findIndex(item => item.id === q.id) + 1;
+        const isFirst = visIdx === 0;
+        const isLast = visIdx === filtered.length - 1;
         const timeLabel = formatTimestamp(q.timestamp);
         return `
-          <div class="bg-slate-800/75 border ${q.starred ? 'border-amber-400/70' : 'border-slate-700/80'} ${q.asked ? 'opacity-60' : ''} rounded p-4 transition-all">
+          <div draggable="true"
+            ondragstart="handleQuestionDragStart(event, '${escapeAttr(q.id)}')"
+            ondragend="handleQuestionDragEnd(event)"
+            ondragover="handleQuestionDragOver(event)"
+            ondragleave="handleQuestionDragLeave(event)"
+            ondrop="handleQuestionDrop(event, '${escapeAttr(q.id)}')"
+            class="bg-slate-800/75 border ${q.starred ? 'border-amber-400/70' : 'border-slate-700/80'} ${q.asked ? 'opacity-60' : ''} rounded p-4 transition-all cursor-grab active:cursor-grabbing">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex flex-wrap items-center gap-2">
+                <span title="Drag to reorder" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-mono font-bold text-amber-400 select-none">
+                  <i class="fa-solid fa-grip-vertical text-slate-500 text-[10px]"></i>
+                  #${overallPos}
+                </span>
                 <span class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider border ${badgeClass}">
                   For: ${escapeHtml(badgeText)}
                 </span>
@@ -1946,17 +2190,36 @@
                 <span class="text-[11px] text-slate-500">${escapeHtml(timeLabel)}</span>
               </div>
 
-              <div class="flex items-center gap-1.5">
-                <button onclick="toggleQuestionField('${escapeAttr(q.id)}', 'starred')"
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="moveQuestionInOrder('${escapeAttr(q.id)}', 'top')"
+                  ${overallPos === 1 ? 'disabled' : ''}
+                  title="Send to #1 spot"
+                  class="px-2 py-1 rounded text-xs bg-slate-900 text-slate-400 hover:text-amber-300 disabled:opacity-30 disabled:pointer-events-none border border-slate-700 transition-colors">
+                  <i class="fa-solid fa-angles-up"></i>
+                </button>
+                <button type="button" onclick="moveQuestionInOrder('${escapeAttr(q.id)}', 'up')"
+                  ${isFirst ? 'disabled' : ''}
+                  title="Move up in order"
+                  class="px-2 py-1 rounded text-xs bg-slate-900 text-slate-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none border border-slate-700 transition-colors">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </button>
+                <button type="button" onclick="moveQuestionInOrder('${escapeAttr(q.id)}', 'down')"
+                  ${isLast ? 'disabled' : ''}
+                  title="Move down in order"
+                  class="px-2 py-1 rounded text-xs bg-slate-900 text-slate-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none border border-slate-700 transition-colors mr-1">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </button>
+
+                <button type="button" onclick="toggleQuestionField('${escapeAttr(q.id)}', 'starred')"
                   title="Star priority question"
                   class="px-2.5 py-1 rounded text-xs font-semibold border transition-colors ${q.starred ? 'bg-amber-500/20 text-amber-300 border-amber-400/50' : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white'}">
                   <i class="fa-solid fa-star"></i>
                 </button>
-                <button onclick="toggleQuestionField('${escapeAttr(q.id)}', 'asked')"
+                <button type="button" onclick="toggleQuestionField('${escapeAttr(q.id)}', 'asked')"
                   class="px-2.5 py-1 rounded text-xs font-semibold border transition-colors ${q.asked ? 'bg-emerald-600/25 text-emerald-300 border-emerald-500/40' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">
                   <i class="fa-solid fa-check mr-1"></i>${q.asked ? 'Asked' : 'Mark Asked'}
                 </button>
-                <button onclick="deleteQuestion('${escapeAttr(q.id)}')"
+                <button type="button" onclick="deleteQuestion('${escapeAttr(q.id)}')"
                   title="Delete question"
                   class="px-2.5 py-1 rounded text-xs bg-slate-900 text-slate-500 hover:text-red-400 border border-slate-700 transition-colors">
                   <i class="fa-solid fa-trash-can"></i>
@@ -2099,21 +2362,42 @@
         return;
       }
       podiumIndex = 0;
-      renderPodiumSlide();
+      const searchInput = document.getElementById('podiumSidebarSearch');
+      if (searchInput) searchInput.value = '';
       document.getElementById('podiumModal').classList.remove('hidden');
+      renderPodiumSlide(true);
     }
 
     function closePodiumMode() {
       document.getElementById('podiumModal').classList.add('hidden');
     }
 
+    function togglePodiumSidebar() {
+      podiumSidebarVisible = !podiumSidebarVisible;
+      const sidebar = document.getElementById('podiumSidebar');
+      const label = document.getElementById('togglePodiumQueueLabel');
+      if (podiumSidebarVisible) {
+        sidebar.classList.remove('hidden');
+        label.textContent = 'Hide Queue';
+      } else {
+        sidebar.classList.add('hidden');
+        label.textContent = 'Show Queue';
+      }
+    }
+
+    function selectPodiumQuestion(idx) {
+      if (idx < 0 || idx >= podiumQuestions.length) return;
+      podiumIndex = idx;
+      renderPodiumSlide(false);
+    }
+
     function stepPodium(delta) {
       if (!podiumQuestions.length) return;
       podiumIndex = (podiumIndex + delta + podiumQuestions.length) % podiumQuestions.length;
-      renderPodiumSlide();
+      renderPodiumSlide(true);
     }
 
-    function renderPodiumSlide() {
+    function renderPodiumSlide(scrollActiveIntoView) {
       const q = podiumQuestions[podiumIndex];
       if (!q) return;
       const s = currentSettings;
@@ -2121,11 +2405,22 @@
       if (q.targetKey === 'teamA') targetText = `FOR ${(s.teamAName || q.targetLabel).toUpperCase()}`;
       if (q.targetKey === 'teamB') targetText = `FOR ${(s.teamBName || q.targetLabel).toUpperCase()}`;
 
+      const askedCount = podiumQuestions.filter(item => item.asked).length;
       document.getElementById('podiumCounterLabel').textContent =
         `Question ${podiumIndex + 1} of ${podiumQuestions.length}`;
+      document.getElementById('podiumProgressBadge').textContent =
+        `${askedCount} of ${podiumQuestions.length} Asked`;
+
       document.getElementById('podiumTargetBadge').textContent = targetText;
       document.getElementById('podiumQuestionText').textContent = `“${q.question}”`;
       document.getElementById('podiumReporterByline').textContent = `— Submitted by ${q.submittedBy}`;
+
+      const starBtn = document.getElementById('podiumStarBtn');
+      if (starBtn) {
+        starBtn.className = q.starred
+          ? 'px-3.5 py-2.5 rounded bg-amber-500/20 text-amber-300 font-bold text-xs uppercase tracking-wider border border-amber-400/50'
+          : 'px-3.5 py-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 font-bold text-xs uppercase tracking-wider border border-slate-700';
+      }
 
       const askedBadge = document.getElementById('podiumAskedBadge');
       const btn = document.getElementById('podiumMarkAskedBtn');
@@ -2138,6 +2433,91 @@
         btn.textContent = 'Mark Question as Asked';
         btn.className = 'px-6 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider';
       }
+
+      renderPodiumSidebar();
+
+      if (scrollActiveIntoView) {
+        const activeEl = document.getElementById(`podium-queue-item-${podiumIndex}`);
+        if (activeEl) {
+          activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }
+    }
+
+    function renderPodiumSidebar() {
+      const listEl = document.getElementById('podiumQueueList');
+      const countEl = document.getElementById('podiumQueueCountLabel');
+      if (!listEl) return;
+
+      const s = currentSettings;
+      const searchQuery = (document.getElementById('podiumSidebarSearch')?.value || '').trim().toLowerCase();
+
+      const matchingItems = podiumQuestions
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (!searchQuery) return true;
+          const hay = `${item.question} ${item.submittedBy} ${item.targetLabel}`.toLowerCase();
+          return hay.includes(searchQuery);
+        });
+
+      if (countEl) {
+        countEl.textContent = searchQuery
+          ? `${matchingItems.length} of ${podiumQuestions.length}`
+          : `${podiumQuestions.length} ${podiumQuestions.length === 1 ? 'question' : 'questions'}`;
+      }
+
+      if (!matchingItems.length) {
+        listEl.innerHTML = `
+          <div class="p-6 text-center text-xs text-slate-500">
+            No questions match "${escapeHtml(searchQuery)}".
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = matchingItems.map(({ item, idx }) => {
+        const isActive = idx === podiumIndex;
+        let chipClass = 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+        let chipText = 'Both';
+        if (item.targetKey === 'teamA') {
+          chipClass = 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+          chipText = s.teamAName || 'Team A';
+        } else if (item.targetKey === 'teamB') {
+          chipClass = 'bg-orange-500/15 text-orange-300 border-orange-500/30';
+          chipText = s.teamBName || 'Team B';
+        }
+
+        return `
+          <button type="button" id="podium-queue-item-${idx}"
+            onclick="selectPodiumQuestion(${idx})"
+            class="w-full text-left p-3.5 transition-colors block border-l-4 ${
+              isActive
+                ? 'bg-amber-500/15 border-l-amber-400'
+                : 'border-l-transparent hover:bg-slate-800/70'
+            } ${item.asked && !isActive ? 'opacity-55' : ''}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[11px] font-mono font-bold ${isActive ? 'text-amber-300' : 'text-slate-400'}">
+                  #${idx + 1}
+                </span>
+                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase tracking-wider border truncate max-w-[130px] ${chipClass}">
+                  ${escapeHtml(chipText)}
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${item.starred ? '<i class="fa-solid fa-star text-amber-400 text-[11px]" title="Starred"></i>' : ''}
+                ${item.asked ? '<span class="text-[10px] font-bold uppercase text-emerald-400"><i class="fa-solid fa-check mr-0.5"></i>Asked</span>' : ''}
+              </div>
+            </div>
+            <p class="text-xs ${isActive ? 'text-white font-semibold' : 'text-slate-200'} line-clamp-2 leading-snug">
+              ${escapeHtml(item.question)}
+            </p>
+            <div class="mt-1 text-[10px] text-slate-500 truncate">
+              ${escapeHtml(item.submittedBy)}
+            </div>
+          </button>
+        `;
+      }).join('');
     }
 
     async function toggleCurrentPodiumAsked() {
@@ -2147,9 +2527,36 @@
       const updated = adminQuestions.find(item => item.id === q.id);
       if (updated) {
         podiumQuestions[podiumIndex] = updated;
-        renderPodiumSlide();
+        renderPodiumSlide(false);
       }
     }
+
+    async function toggleCurrentPodiumStar() {
+      const q = podiumQuestions[podiumIndex];
+      if (!q) return;
+      await toggleQuestionField(q.id, 'starred');
+      const updated = adminQuestions.find(item => item.id === q.id);
+      if (updated) {
+        podiumQuestions[podiumIndex] = updated;
+        renderPodiumSlide(false);
+      }
+    }
+
+    // Keyboard navigation while Live Podium Mode is open
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('podiumModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepPodium(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepPodium(-1);
+      } else if (e.key === 'Escape') {
+        closePodiumMode();
+      }
+    });
 
     /* ======================================================================
        SETUP MODAL & UTILITIES

@@ -24,7 +24,7 @@ window.FLDL_CONFIG = {
   defaultSettings: {
     seasonLabel: "Farhiless Dynasty • Season VIII Finals (2026)",
     eventTitle: "Finals Opening Night: The Amonarchy vs. Tetty Beyda",
-    eventDate: "Week 17 Championship Sitdown • Pre-Kickoff Media Day",
+    eventDate: "Media Day Live • Thursday at 4:00 PM",
     submissionsOpen: "true",
     teamAName: "The Amonarchy",
     teamAManagers: "vallaham",
