@@ -10,7 +10,7 @@
  */
 window.FLDL_CONFIG = {
   // 1. Paste your Google Apps Script Web App URL inside the quotes below:
-  googleScriptUrl: "https://script.google.com/macros/s/AKfycbzHkmdcO8nnGQ1KCkfzOheqAvfYX051N_jKVur2rJaj8_sffmFVFCVOtGGR0eIpXj9C/exec",
+  googleScriptUrl: "https://script.google.com/macros/s/AKfycbyZb_rcDFUWJ6rGmgsFy-y7DpGw3ZcjgT4njjjSNBz27C9a2RqRbZ26YhVTgx6v2Abb/exec",
 
   // 2. Official Sleeper League ID (enables 1-click Live Sleeper Sync in Admin Panel)
   sleeperLeagueId: "1327697071943196672",
