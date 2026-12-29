@@ -23,7 +23,7 @@ window.FLDL_ARTICLES = [
     role: "Championship Feature",
     publishedAt: "Tuesday • Championship Week",
     readTime: "5 min read",
-    imageUrl: "https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=1400&q=80",
+    imageUrl: "./Intro%2025.png",
     imageCaption: "Season VIII of Farhiless Dynasty comes down to a clash of opposite roster-building philosophies in Week 17.",
     body: [
       "You could not script two more opposite paths to the Season VIII Farhiless Dynasty Championship Game.",
@@ -31,6 +31,28 @@ window.FLDL_ARTICLES = [
       "Across the stage sits Tetty Beyda (8-6, 1,878.26 PF), co-managed by jacques and RalphShamah—the league's resident dealmakers making their first-ever Championship Finals appearance after enduring a 1-13 finish in 2024 and a 3-11 campaign in 2025. Out of 38 total trades completed across the entire league in 2026, Tetty Beyda was involved in an astonishing 25 of them. Every starter outside their rookie cornerstones carries a transaction receipt.",
       "Even better? The two finalists split their regular-season series in dramatic fashion. Back in Week 2, The Amonarchy humiliated an early version of Tetty Beyda 205.86–97.46—a 108.40-point demolition. Nine weeks and a dozen trades later, a revamped Tetty Beyda struck back in Week 11 for a 156.86–122.64 victory.",
       "Now the rubber match decides everything: either vallaham cements a four-ring dynasty that may never be caught, or jacques and RalphShamah complete the wildest worst-to-first rebuild in Farhiless Dynasty lore."
+    ]
+  },
+  {
+    id: "finalists-all-time-head-to-head-history",
+    featured: false,
+    category: "Columns",
+    tag: "ARCHIVES • 2019–2026",
+    title: "Nine to Three, Two Sub-Point Daggers, and Seven Years in the Making: The Complete Head-to-Head History of Our Finalists",
+    subtitle: "From 'Shlomo Overweight Kerryon vs. Nice Job Jonathan' in 2019 to two heartbreak finishes decided by under a point, here is every chapter between vallaham and jacques leading into Meeting #13.",
+    author: "League Historian",
+    role: "FLDL Archives & Lore",
+    publishedAt: "Special Finals Dossier",
+    readTime: "5 min read",
+    imageUrl: "./rivalry-1.jpg",
+    secondaryImageUrl: "./rivalry-2.jpg",
+    imageCaption: "Eight seasons of Farhiless Dynasty bragging rights culminate in Sunday's thirteenth all-time meeting—with the Season VIII crown on the line.",
+    body: [
+      "Long before they were The Amonarchy and Tetty Beyda, this rivalry began in Week 6 of the inaugural 2019 Farhiless Dynasty season under very different banners: jacques's 'Shlomo Overweight Kerryon' drew first blood over vallaham's 'Nice Job Jonathan,' 153.74 to 116.10.",
+      "Eight weeks later came their only prior postseason clash. In Week 14 of the 2019 playoffs, Nice Job Jonathan exacted emphatic revenge—bouncing jacques 168.86 to 116.18 (+52.68) en route to the very first FLDL Championship Game. Seven years later, Sunday marks the long-awaited playoff rematch.",
+      "Across 12 all-time meetings from 2019 through 2026, vallaham holds a commanding 9–3 series lead and a 1,622.62 to 1,344.66 all-time scoring edge. Yet the box-score archives reveal just how thin the razor's edge has been at pivotal moments—twice, vallaham escaped with wins of less than a single fantasy point. In Week 6 of 2020, 'Randy Orton’s Warriors' edged 'The Adults Are Tanking' by 0.24 points (117.18–116.94). Four years later, in Week 14 of 2024, The Amonarchy survived 'Tua Lipa' 151.46–150.50 (+0.96) right before marching to vallaham's third league title.",
+      "Between those nail-biters were dominant stretches of dynastic rule. After jacques's lone mid-era triumph in Week 8 of 2023 (Tua Lipa 129.06, The Adams Family 107.04), The Amonarchy rattled off five consecutive victories—sweeping 2024 (115.08–84.92 and 151.46–150.50), sweeping 2025 against the newly rebranded Tetty Beyda (138.20–122.98 and 118.92–71.26), and delivering the largest blowout in series history in Week 2 of this season: a 205.86–97.46 (+108.40) statement.",
+      "Which brings us to Week 11 of 2026. Armed with RalphShamah in the co-owner's chair and a completely overhauled roster, Tetty Beyda finally snapped the five-game skid with a decisive 156.86–122.64 victory over The Amonarchy. Twelve meetings are in the history books; Lucky Number 13 decides who sits on the chair when the Season VIII music stops."
     ]
   },
   {
@@ -55,6 +77,26 @@ window.FLDL_ARTICLES = [
     ]
   },
   {
+    id: "finals-positional-film-room",
+    featured: false,
+    category: "Finals Preview",
+    tag: "TALE OF THE TAPE",
+    title: "Position-by-Position Breakdown: Where the 2-QB Championship Lineup Decisions Will Be Won",
+    subtitle: "Jeanty & Tetairoa vs. Amon-Ra & CeeDee, dual-tight-end firepower, and volatile second-QB slots under the Week 17 microscope.",
+    author: "Film Room Desk",
+    role: "Matchup Analytics",
+    publishedAt: "Tuesday Morning",
+    readTime: "4 min read",
+    imageUrl: "./jamo.jpg",
+    imageCaption: "In FLDL's 2-QB, 3-WR, TE + FLEX format, one bench call can swing a championship.",
+    body: [
+      "QUARTERBACKS (2-QB FORMAT): The Amonarchy leans on the rushing ceiling of Anthony Richardson Sr. (16.42 in Week 16) paired with steady veteran Jared Goff (13.00). Tetty Beyda counters with Trevor Lawrence (13.64 in Week 16) and rookie Cam Ward (18.76 in QF, 8.50 in SF)—with veteran Matthew Stafford and Jameis Winston waiting on the bench if they pivot.",
+      "RUNNING BACKS: Advantage Tetty Beyda on current form. Ashton Jeanty has been a postseason monster (22.50 in Week 15, 25.70 in Week 16), and Tony Pollard just posted 20.50. The Amonarchy survived Week 16 despite just 12.50 combined points from Rhamondre Stevenson (8.40) and Jaylen Warren (4.10), leaving vallaham with a pivotal start/sit call involving Kyren Williams, Bucky Irving, and James Conner.",
+      "WIDE RECEIVERS: Pure fireworks. The Amonarchy boasts elite pedigree in Amon-Ra St. Brown and CeeDee Lamb—plus Denver breakout Pat Bryant, fresh off a 27.10-point Semifinal eruption, with DK Metcalf, Davante Adams, and Stefon Diggs offering veteran depth. Tetty Beyda rides franchise centerpiece Tetairoa McMillan (34.10 in Week 15, 21.70 in Week 16) and Jameson Williams, while facing a crucial WR3 decision between rebounding Nico Collins, Terry McLaurin, Keenan Allen, and Parker Washington.",
+      "TIGHT END & FLEX: Tetty Beyda flexed T.J. Hockenson alongside Raiders star Brock Bowers (39.0 points across two playoff games) in Week 16. Meanwhile, The Amonarchy struck gold starting Isaiah Likely (22.60 points) over Mark Andrews (8.90)—a gutsy call that single-handedly swung Semifinal #2."
+    ]
+  },
+  {
     id: "twenty-five-trades-front-office-autopsy",
     featured: false,
     category: "Columns",
@@ -74,45 +116,7 @@ window.FLDL_ARTICLES = [
       "Compare that to vallaham's ledger with The Amonarchy: a 2027 5th for Keenan Allen in Week 1, a 2028 2nd to Hurts To Watch for Jaylen Warren in Week 9, and a 2027 3rd to Quez for Elic Ayomanor entering Week 16. Minimalist precision versus nonstop dealmaking—Media Day reporters will have plenty to ask both GMs."
     ]
   },
-  {
-    id: "finals-positional-film-room",
-    featured: false,
-    category: "Finals Preview",
-    tag: "TALE OF THE TAPE",
-    title: "Position-by-Position Breakdown: Where the 2-QB Championship Lineup Decisions Will Be Won",
-    subtitle: "Jeanty & Tetairoa vs. Amon-Ra & CeeDee, dual-tight-end firepower, and volatile second-QB slots under the Week 17 microscope.",
-    author: "Film Room Desk",
-    role: "Matchup Analytics",
-    publishedAt: "Tuesday Morning",
-    readTime: "4 min read",
-    imageUrl: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80",
-    imageCaption: "In FLDL's 2-QB, 3-WR, TE + FLEX format, one bench call can swing a championship.",
-    body: [
-      "QUARTERBACKS (2-QB FORMAT): The Amonarchy leans on the rushing ceiling of Anthony Richardson Sr. (16.42 in Week 16) paired with steady veteran Jared Goff (13.00). Tetty Beyda counters with Trevor Lawrence (13.64 in Week 16) and rookie Cam Ward (18.76 in QF, 8.50 in SF)—with veteran Matthew Stafford and Jameis Winston waiting on the bench if they pivot.",
-      "RUNNING BACKS: Advantage Tetty Beyda on current form. Ashton Jeanty has been a postseason monster (22.50 in Week 15, 25.70 in Week 16), and Tony Pollard just posted 20.50. The Amonarchy survived Week 16 despite just 12.50 combined points from Rhamondre Stevenson (8.40) and Jaylen Warren (4.10), leaving vallaham with a pivotal start/sit call involving Kyren Williams, Bucky Irving, and James Conner.",
-      "WIDE RECEIVERS: Pure fireworks. The Amonarchy boasts elite pedigree in Amon-Ra St. Brown and CeeDee Lamb—plus Denver breakout Pat Bryant, fresh off a 27.10-point Semifinal eruption, with DK Metcalf, Davante Adams, and Stefon Diggs offering veteran depth. Tetty Beyda rides franchise centerpiece Tetairoa McMillan (34.10 in Week 15, 21.70 in Week 16) and Jameson Williams, while facing a crucial WR3 decision between rebounding Nico Collins, Terry McLaurin, Keenan Allen, and Parker Washington.",
-      "TIGHT END & FLEX: Tetty Beyda flexed T.J. Hockenson alongside Raiders star Brock Bowers (39.0 points across two playoff games) in Week 16. Meanwhile, The Amonarchy struck gold starting Isaiah Likely (22.60 points) over Mark Andrews (8.90)—a gutsy call that single-handedly swung Semifinal #2."
-    ]
-  },
-  {
-    id: "eliminated-managers-media-day-preview",
-    featured: false,
-    category: "Columns",
-    tag: "PRESS ROOM NOTEBOOK",
-    title: "Eight Eliminated Franchises, Hot Microphones: What the Rest of Farhiless Dynasty Wants Answered",
-    subtitle: "From Commash's snapped Finals streak to Quez's 0.34-point nightmare, eliminated managers are loading up questions for Opening Night.",
-    author: "League Beat Writer",
-    role: "FLDL Columnist",
-    publishedAt: "2 days ago",
-    readTime: "3 min read",
-    imageUrl: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80",
-    imageCaption: "Eliminated managers hold the press credentials ahead of Championship Weekend.",
-    body: [
-      "Eight teams may be out of the Season VIII trophy hunt, but Opening Night Media Day gives every manager in the group chat a live microphone.",
-      "Expect pointed questions from Commash (morrisashear, 9-5)—the 2023 champion and three-time runner-up ('20, '22, '25) whose bid for another Finals trip was ended by Tetty Beyda's 34.1-point Tetairoa McMillan explosion in Week 15 before DraftJoshAllen.com (lawrencekurtz, 7-7) claimed 5th place 119.52–84.68 behind Josh Allen's 26.14.",
-      "Meanwhile, #1 Quez (dannycha & Taub) and #3 White & Chase LLP (Avitess1) enter Media Day nursing top-three points-for totals (2,146.0 and 1,968.9 PF) and top-three Max PF rosters—only to find themselves squaring off in the 3rd-Place Game while an 8-6 #5 seed plays for the ring. Don't expect either press pass to lob softballs."
-    ]
-  },
+
   {
     id: "lottery-balls-and-toilet-bowl-watch",
     featured: false,
@@ -124,7 +128,7 @@ window.FLDL_ARTICLES = [
     role: "Offseason Watch",
     publishedAt: "3 days ago",
     readTime: "4 min read",
-    imageUrl: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1518688248740-7c31f1a945c4?auto=format&fit=crop&w=900&q=80",
     imageCaption: "Once a Season VIII champion is crowned, weighted lottery balls take center stage in the FLDL Draft Lottery Simulator.",
     body: [
       "Life comes at you fast in Farhiless Dynasty. Twelve months after hoisting the 2025 championship trophy over Commash, Herb Your Enthusiasm (maxsalem & freddysalem306) finished 4-10—pivoting mid-season to accumulate a massive war chest of 2027 and 2028 draft capital while watching Bijan Robinson post a zero in Week 16.",

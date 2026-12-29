@@ -911,7 +911,7 @@
           <span id="modalArticleMeta"></span>
         </div>
         <figure class="my-6">
-          <img id="modalArticleImg" src="" alt="" class="w-full h-64 sm:h-80 object-cover rounded-sm border border-stone-200" />
+          <div id="modalImageContainer"></div>
           <figcaption id="modalArticleCaption" class="mt-2 text-xs text-stone-500 italic"></figcaption>
         </figure>
         <div id="modalArticleBody" class="space-y-4 text-stone-800 font-serif text-lg leading-relaxed"></div>
@@ -1037,8 +1037,8 @@
   <!-- ====================================================================
        SCRIPTS: CONFIG, ARTICLES & APP CONTROLLER
        ==================================================================== -->
-  <script src="./config.js?v=3"></script>
-  <script src="./articles.js?v=3"></script>
+  <script src="./config.js?v=8"></script>
+  <script src="./articles.js?v=8"></script>
   <script>
     /* ======================================================================
        STATE & CONFIGURATION
@@ -1616,13 +1616,26 @@
 
       const [lead, ...rest] = list;
       const leadContain = lead.imageFit === 'contain';
-      let html = `
-        <article onclick="openArticleModal('${escapeAttr(lead.id)}')"
-          class="group cursor-pointer bg-white border border-stone-200 rounded-sm overflow-hidden editorial-shadow hover:border-stone-400 transition-colors">
+      const leadDual = Boolean(lead.secondaryImageUrl);
+      const leadMediaHtml = leadDual
+        ? `
+          <div class="aspect-[16/9] overflow-hidden bg-ink-950 grid grid-cols-2 gap-0.5">
+            <img src="${escapeAttr(lead.imageUrl)}" alt="${escapeAttr(lead.title)}"
+              class="w-full h-full object-cover object-[50%_18%] group-hover:scale-[1.02] transition-transform duration-500" />
+            <img src="${escapeAttr(lead.secondaryImageUrl)}" alt="${escapeAttr(lead.title)}"
+              class="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.02] transition-transform duration-500" />
+          </div>
+        `
+        : `
           <div class="aspect-[16/9] overflow-hidden ${leadContain ? 'bg-[#090d1a]' : 'bg-stone-200'}">
             <img src="${escapeAttr(lead.imageUrl)}" alt="${escapeAttr(lead.title)}"
               class="w-full h-full ${leadContain ? 'object-contain' : 'object-cover'} group-hover:scale-[1.02] transition-transform duration-500" />
           </div>
+        `;
+      let html = `
+        <article onclick="openArticleModal('${escapeAttr(lead.id)}')"
+          class="group cursor-pointer bg-white border border-stone-200 rounded-sm overflow-hidden editorial-shadow hover:border-stone-400 transition-colors">
+          ${leadMediaHtml}
           <div class="p-6 sm:p-7">
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-press-red">
               <span>${escapeHtml(lead.tag || lead.category)}</span>
@@ -1647,14 +1660,30 @@
         html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
         rest.forEach(art => {
           const isContain = art.imageFit === 'contain';
+          const hasDual = Boolean(art.secondaryImageUrl);
+          let mediaHtml = '';
+          if (hasDual) {
+            mediaHtml = `
+              <div class="h-56 bg-ink-950 grid grid-cols-2 gap-0.5 overflow-hidden">
+                <img src="${escapeAttr(art.imageUrl)}" alt="${escapeAttr(art.title)}"
+                  class="w-full h-full object-cover object-[50%_18%] group-hover:scale-[1.03] transition-transform duration-500" />
+                <img src="${escapeAttr(art.secondaryImageUrl)}" alt="${escapeAttr(art.title)}"
+                  class="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+            `;
+          } else {
+            mediaHtml = `
+              <div class="${isContain ? 'h-56 bg-[#090d1a]' : 'h-44 bg-stone-200'} overflow-hidden">
+                <img src="${escapeAttr(art.imageUrl)}" alt="${escapeAttr(art.title)}"
+                  class="w-full h-full ${isContain ? 'object-contain' : 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+            `;
+          }
           html += `
             <article onclick="openArticleModal('${escapeAttr(art.id)}')"
               class="group cursor-pointer bg-white border border-stone-200 rounded-sm overflow-hidden hover:border-stone-400 transition-colors flex flex-col justify-between">
               <div>
-                <div class="${isContain ? 'h-56 bg-[#090d1a]' : 'h-44 bg-stone-200'} overflow-hidden">
-                  <img src="${escapeAttr(art.imageUrl)}" alt="${escapeAttr(art.title)}"
-                    class="w-full h-full ${isContain ? 'object-contain' : 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
-                </div>
+                ${mediaHtml}
                 <div class="p-5">
                   <div class="text-[11px] font-bold uppercase tracking-widest text-press-red">
                     ${escapeHtml(art.tag || art.category)}
@@ -1702,12 +1731,22 @@
       document.getElementById('modalArticleAuthor').textContent = art.author;
       document.getElementById('modalArticleRole').textContent = art.role || 'FLDL Contributor';
       document.getElementById('modalArticleMeta').textContent = `${art.publishedAt} • ${art.readTime}`;
-      const modalImg = document.getElementById('modalArticleImg');
-      modalImg.src = art.imageUrl;
-      modalImg.alt = art.title;
-      modalImg.className = art.imageFit === 'contain'
-        ? 'w-full max-h-[28rem] object-contain bg-[#090d1a] rounded-sm border border-stone-200'
-        : 'w-full h-64 sm:h-80 object-cover rounded-sm border border-stone-200';
+      const imgContainer = document.getElementById('modalImageContainer');
+      if (art.secondaryImageUrl) {
+        imgContainer.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <img src="${escapeAttr(art.imageUrl)}" alt="${escapeAttr(art.title)}"
+              class="w-full h-80 sm:h-96 object-cover object-[50%_15%] rounded-sm border border-stone-200" />
+            <img src="${escapeAttr(art.secondaryImageUrl)}" alt="${escapeAttr(art.title)}"
+              class="w-full h-80 sm:h-96 object-cover object-[50%_20%] rounded-sm border border-stone-200" />
+          </div>
+        `;
+      } else {
+        const cls = art.imageFit === 'contain'
+          ? 'w-full max-h-[28rem] object-contain bg-[#090d1a] rounded-sm border border-stone-200'
+          : 'w-full h-64 sm:h-80 object-cover rounded-sm border border-stone-200';
+        imgContainer.innerHTML = `<img src="${escapeAttr(art.imageUrl)}" alt="${escapeAttr(art.title)}" class="${cls}" />`;
+      }
       document.getElementById('modalArticleCaption').textContent = art.imageCaption || '';
       document.getElementById('modalArticleBody').innerHTML = (art.body || [])
         .map(p => `<p>${escapeHtml(p)}</p>`)
