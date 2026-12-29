@@ -1,35 +1,11 @@
-# 🏈 Bote League Draft Lottery Simulator
+# 🏈 FLDL Fantasy Football Apps
 
-Live, high-probability weighted draft lottery simulator featuring an interactive physics drum engine, customizable team odds, Monte Carlo analytics, and grand celebratory effects.
+Monorepo containing our fantasy football web apps:
 
-🚀 **Live Demo**: [https://jacquesmo.github.io/draft-lottery/](https://jacquesmo.github.io/draft-lottery/)
-
----
-
-## ✨ Features
-
-- **Physics Engine Drum**: Animated canvas lottery drum with dynamic team-colored lottery balls.
-- **Customizable Teams & Odds**: Configure weights, brand colors, and number of randomized picks. Includes presets for Bote League (8 teams) and FLDL (10 teams).
-- **Interactive Pick Reveals**: Reveal picks one by one with custom sound effects, keyboard shortcuts, and instant fast-forward.
-- **Grand Finale Confetti**: Special team-colored celebratory confetti cannon bursts for the #1 overall pick reveal.
-- **Keyboard Controls**: Press `SPACE` to reveal the next pick or start a new lottery draw.
-- **Monte Carlo Probability Matrix**: Run 10,000 lottery simulations to analyze overall pick distribution percentages.
-- **AI Instant Analysis**: Automated post-draft analysis identifying expected outcomes, top-tier order shakeups, or major lottery upsets.
-- **One-Click Results Sharing**: Copy formatted results with timestamp directly to your clipboard.
-
----
-
-## ⌨️ Keyboard Shortcuts
-
-| Key | Action |
-| :--- | :--- |
-| **`SPACE`** | Reveal Next Pick / Start Lottery Draw |
-
----
-
-## 🛠️ Built With
-
-- **HTML5 & Vanilla JavaScript**
-- **Tailwind CSS** (via CDN)
-- **Canvas Confetti**
-- **Web Audio API**
+1. **[`media-day/`](./media-day/)** — **The FLDL Wire & Finals Media Day**
+   - Sports-news editorial website with fantasy football articles (`media-day/articles.js`).
+   - Annual pre-Finals Media Day question submission portal backed by Google Sheets (`media-day/google-apps-script.js`).
+   - Regular visitors can submit questions and see **only** the total number of submitted questions across the league; the Commissioner unlocks all submitted questions, Live Podium teleprompter mode, and Finals matchup settings via passcode.
+2. **[`draft-lottery/`](./draft-lottery/)** — **Draft Lottery Simulator**
+   - Weighted physics drum lottery simulator, custom odds & presets (FLDL & Bote League), and 10,000-simulation Monte Carlo analytics.
+3. **[`index.html`](./index.html)** — **League Portal Hub** linking to both apps.

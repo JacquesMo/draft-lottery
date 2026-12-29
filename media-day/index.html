@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE FLDL WIRE | Finals Media Day &amp; Fantasy Football News</title>
+  <meta name="description"
+    content="Official FLDL Fantasy Football News & Championship Finals Media Day Press Portal. Submit pre-Finals questions for the championship sitdown." />
+  <meta property="og:title" content="THE FLDL WIRE — Championship Finals Media Day" />
+  <meta property="og:description"
+    content="Submit your official Media Day questions for the FLDL Finals teams and catch up on league coverage." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Newsreader (editorial serif), Barlow Condensed (sports headlines), Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            display: ['Barlow Condensed', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            ink: {
+              950: '#0b0f17',
+              900: '#111827',
+              800: '#1f2937'
+            },
+            paper: {
+              50: '#faf9f6',
+              100: '#f3f1ec',
+              200: '#e5e1d8'
+            },
+            press: {
+              red: '#c81e1e',
+              gold: '#b45309'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #faf9f6;
+      color: #111827;
+    }
+
+    .newspaper-rule {
+      border-top: 3px double #111827;
+    }
+
+    .editorial-shadow {
+      box-shadow: 0 10px 30px -10px rgba(17, 24, 39, 0.08);
+    }
+
+    @keyframes liveDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .live-pulse {
+      animation: liveDot 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-red-700 selection:text-white">
+
+  <!-- ====================================================================
+       LOCAL PREVIEW SETUP NOTICE (Hidden automatically once googleScriptUrl is set)
+       ==================================================================== -->
+  <div id="setupBanner" class="hidden bg-amber-950 text-amber-100 border-b border-amber-800 px-4 py-2 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 font-semibold text-amber-300 uppercase tracking-wider">
+          Preview Mode
+        </span>
+        <span>
+          Connect your Google Sheet in <code class="bg-black/30 px-1.5 py-0.5 rounded text-amber-200">media-day/config.js</code> so every visitor sees the same live question count.
+        </span>
+      </div>
+      <button onclick="openSetupModal()"
+        class="underline font-semibold text-amber-200 hover:text-white whitespace-nowrap">
+        View 2-Minute Google Sheets Setup &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       TOP SPORTS NETWORK SCOREBOARD & BREAKING TICKER BAR
+       ==================================================================== -->
+  <div class="bg-ink-950 text-slate-200 border-b border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center gap-1.5 bg-press-red text-white font-display font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-sm text-xs shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-white live-pulse"></span>
+          Media Day Desk
+        </span>
+        <span id="topTickerText" class="truncate text-slate-300 font-medium">
+          Pre-Finals Press Pool is LIVE — Submit your questions before the championship sitdown.
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 shrink-0 ml-auto">
+        <a href="../draft-lottery/index.html"
+          class="text-slate-400 hover:text-white transition-colors hidden sm:inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-dice text-[11px]"></i>
+          <span>Draft Lottery App</span>
+        </a>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <button id="adminNavBtn" onclick="handleAdminButtonClick()"
+          class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-medium transition-colors">
+          <i id="adminLockIcon" class="fa-solid fa-lock text-[11px] text-amber-400"></i>
+          <span id="adminNavBtnLabel">Commissioner Login</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       NEWSPAPER / SPORTS PORTAL MASTHEAD
+       ==================================================================== -->
+  <header class="bg-paper-50 border-b border-stone-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+      <!-- Dateline / Edition Row -->
+      <div class="flex flex-wrap items-center justify-between text-[11px] uppercase tracking-widest text-stone-500 font-semibold pb-3 border-b border-stone-200 gap-2">
+        <div id="currentDateDisplay">FLDL FANTASY FOOTBALL NETWORK</div>
+        <div id="editionLabelDisplay" class="text-press-red font-bold">CHAMPIONSHIP FINALS EDITION</div>
+        <div class="flex items-center gap-2">
+          <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="syncStatusLabel">LIVE PRESS WIRE</span>
+        </div>
+      </div>
+
+      <!-- Main Publication Title -->
+      <div class="py-5 text-center">
+        <h1 id="networkTitle"
+          class="font-serif font-bold text-4xl sm:text-6xl tracking-tight text-ink-950 leading-none">
+          THE FLDL WIRE
+        </h1>
+        <p id="networkSubtitle" class="mt-2 text-sm sm:text-base text-stone-600 font-serif italic">
+          Official Fantasy Football News, Columns &amp; Championship Coverage
+        </p>
+      </div>
+
+      <!-- Section Navigation Bar -->
+      <nav class="newspaper-rule pt-3 flex items-center justify-between gap-4 overflow-x-auto">
+        <div class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap">
+          <button onclick="filterCategory('ALL')" data-cat="ALL"
+            class="nav-cat-btn px-3 py-1.5 rounded-sm bg-ink-950 text-white transition-colors">
+            Front Page
+          </button>
+          <a href="#media-day-desk"
+            class="px-3 py-1.5 rounded-sm text-press-red hover:bg-red-50 transition-colors inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-microphone-lines"></i>
+            Finals Media Day
+          </a>
+          <button onclick="filterCategory('Finals Preview')" data-cat="Finals Preview"
+            class="nav-cat-btn px-3 py-1.5 rounded-sm text-stone-700 hover:bg-stone-200/70 transition-colors">
+            Finals Preview
+          </button>
+          <button onclick="filterCategory('Columns')" data-cat="Columns"
+            class="nav-cat-btn px-3 py-1.5 rounded-sm text-stone-700 hover:bg-stone-200/70 transition-colors">
+            Columns
+          </button>
+          <button onclick="filterCategory('Around the League')" data-cat="Around the League"
+            class="nav-cat-btn px-3 py-1.5 rounded-sm text-stone-700 hover:bg-stone-200/70 transition-colors">
+            Around the League
+          </button>
+        </div>
+
+        <div class="hidden md:flex items-center gap-2 text-xs text-stone-600 shrink-0">
+          <span class="font-semibold uppercase tracking-wider text-stone-500">Press Pool:</span>
+          <span id="headerQuestionCountBadge"
+            class="px-2.5 py-0.5 rounded-full bg-stone-200 text-ink-950 font-bold">
+            -- Questions
+          </span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       COMMISSIONER ADMIN VAULT (Visible ONLY when authenticated with passcode)
+       ==================================================================== -->
+  <section id="adminDashboardSection" class="hidden bg-slate-900 text-slate-100 border-b-4 border-amber-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <!-- Admin Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Commissioner Press Vault (Admin Only)</span>
+          </div>
+          <h2 class="font-display text-3xl font-extrabold uppercase tracking-wide text-white mt-1">
+            Media Day Question Queue &amp; Broadcast Controls
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openPodiumMode()"
+            class="px-3.5 py-2 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-tv"></i>
+            <span>Live Podium View</span>
+          </button>
+          <button onclick="exportQuestionsCSV()"
+            class="px-3.5 py-2 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 border border-slate-700 transition-colors">
+            <i class="fa-solid fa-file-csv"></i>
+            <span>Export CSV</span>
+          </button>
+          <button onclick="refreshAdminVault()"
+            class="px-3.5 py-2 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 border border-slate-700 transition-colors">
+            <i id="adminRefreshIcon" class="fa-solid fa-rotate"></i>
+            <span>Refresh</span>
+          </button>
+          <button onclick="logoutAdmin()"
+            class="px-3.5 py-2 rounded bg-red-950/70 hover:bg-red-900 text-red-200 font-semibold text-xs uppercase tracking-wider border border-red-800/60 transition-colors">
+            Lock Vault
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Tabs -->
+      <div class="flex items-center gap-2 mt-5 border-b border-slate-800 pb-4">
+        <button onclick="switchAdminTab('questions')" id="adminTabBtn-questions"
+          class="px-4 py-2 rounded text-xs font-bold uppercase tracking-wider bg-slate-800 text-white border border-slate-600">
+          Submitted Questions (<span id="adminTotalCountLabel">0</span>)
+        </button>
+        <button onclick="switchAdminTab('settings')" id="adminTabBtn-settings"
+          class="px-4 py-2 rounded text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white hover:bg-slate-800/60">
+          Finals Teams &amp; Event Settings
+        </button>
+      </div>
+
+      <!-- ADMIN TAB 1: QUESTIONS LIST -->
+      <div id="adminTab-questions" class="mt-6">
+        <!-- Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+          <div class="bg-slate-800/70 border border-slate-700/80 rounded p-3">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Total Submitted</div>
+            <div id="statTotal" class="text-2xl font-display font-bold text-white mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-800/70 border border-slate-700/80 rounded p-3">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Both Finalists</div>
+            <div id="statBoth" class="text-2xl font-display font-bold text-sky-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-800/70 border border-slate-700/80 rounded p-3">
+            <div id="statTeamALabel" class="text-[11px] uppercase tracking-wider text-slate-400 truncate">Finalist A</div>
+            <div id="statTeamA" class="text-2xl font-display font-bold text-emerald-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-800/70 border border-slate-700/80 rounded p-3">
+            <div id="statTeamBLabel" class="text-[11px] uppercase tracking-wider text-slate-400 truncate">Finalist B</div>
+            <div id="statTeamB" class="text-2xl font-display font-bold text-orange-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-800/70 border border-slate-700/80 rounded p-3 col-span-2 sm:col-span-1">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Remaining / Unasked</div>
+            <div id="statRemaining" class="text-2xl font-display font-bold text-amber-400 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="adminTargetFilter" onchange="renderAdminQuestions()"
+              class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400">
+              <option value="ALL">All Recipients</option>
+              <option value="both">Both Finalists</option>
+              <option value="teamA" id="filterOptTeamA">Finalist A</option>
+              <option value="teamB" id="filterOptTeamB">Finalist B</option>
+            </select>
+
+            <select id="adminStatusFilter" onchange="renderAdminQuestions()"
+              class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400">
+              <option value="ALL">All Statuses</option>
+              <option value="unasked">Unasked Only</option>
+              <option value="starred">Starred / Must-Ask</option>
+              <option value="asked">Already Asked</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2 flex-1 sm:flex-initial sm:w-72">
+            <div class="relative w-full">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+              <input id="adminSearchInput" type="text" oninput="renderAdminQuestions()"
+                placeholder="Search questions or reporters..."
+                class="w-full bg-slate-800 border border-slate-700 rounded pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Questions List Container -->
+        <div id="adminQuestionsContainer" class="space-y-3"></div>
+
+        <!-- Season Reset Danger Zone -->
+        <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
+          <span>Questions are stored directly in your connected Google Sheet.</span>
+          <button onclick="confirmClearAllQuestions()"
+            class="text-red-400 hover:text-red-300 font-semibold">
+            <i class="fa-solid fa-trash-can mr-1"></i>Clear All Questions for New Season
+          </button>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: FINALS TEAMS & EVENT SETTINGS -->
+      <div id="adminTab-settings" class="hidden mt-6">
+        <form onsubmit="saveAdminSettings(event)" class="bg-slate-800/60 border border-slate-700 rounded-lg p-5 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Season / Week Label</label>
+              <input id="setSeasonLabel" type="text" required
+                class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Media Day Headline</label>
+              <input id="setEventTitle" type="text" required
+                class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Broadcast Date / Subtitle</label>
+              <input id="setEventDate" type="text" required
+                class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-white" />
+            </div>
+          </div>
+
+          <!-- Two Finalists Setup -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-700/70">
+            <!-- Finalist A -->
+            <div class="bg-slate-900/70 border border-slate-700 rounded p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Finalist #1</span>
+                <select onchange="applyTeamPreset('A', this.value)"
+                  class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs text-slate-300">
+                  <option value="">Quick-fill FLDL Team...</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase text-slate-400 mb-1">Team Name</label>
+                <input id="setTeamAName" type="text" required
+                  class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm text-white" />
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="col-span-2">
+                  <label class="block text-[11px] uppercase text-slate-400 mb-1">Record &amp; Seed</label>
+                  <input id="setTeamARecord" type="text" placeholder="11-3 • #1 Seed"
+                    class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-slate-400 mb-1">Accent Color</label>
+                  <input id="setTeamAColor" type="color"
+                    class="w-full h-9 bg-slate-950 border border-slate-700 rounded p-1 cursor-pointer" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Finalist B -->
+            <div class="bg-slate-900/70 border border-slate-700 rounded p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Finalist #2</span>
+                <select onchange="applyTeamPreset('B', this.value)"
+                  class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs text-slate-300">
+                  <option value="">Quick-fill FLDL Team...</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase text-slate-400 mb-1">Team Name</label>
+                <input id="setTeamBName" type="text" required
+                  class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm text-white" />
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="col-span-2">
+                  <label class="block text-[11px] uppercase text-slate-400 mb-1">Record &amp; Seed</label>
+                  <input id="setTeamBRecord" type="text" placeholder="10-4 • #2 Seed"
+                    class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-slate-400 mb-1">Accent Color</label>
+                  <input id="setTeamBColor" type="color"
+                    class="w-full h-9 bg-slate-950 border border-slate-700 rounded p-1 cursor-pointer" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submission Toggle & Save -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-700/70">
+            <label class="inline-flex items-center gap-3 cursor-pointer">
+              <input id="setSubmissionsOpen" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" />
+              <span class="text-sm font-medium text-slate-200">
+                Allow users to submit new Media Day questions
+              </span>
+            </label>
+
+            <button id="saveSettingsBtn" type="submit"
+              class="px-5 py-2.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors">
+              Save &amp; Publish Matchup to All Visitors
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       MAIN EDITORIAL CONTENT & MEDIA DAY PRESS DESK
+       ==================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- 1. HERO MEDIA DAY SPECIAL FEATURE (SUPER BOWL OPENING NIGHT STYLE) -->
+    <section id="media-day-desk" class="mb-12">
+      <div class="bg-white border-2 border-ink-950 rounded-sm editorial-shadow overflow-hidden">
+        <!-- Broadcast Top Banner -->
+        <div class="bg-ink-950 text-white px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-0.5 bg-press-red text-white font-display font-bold uppercase tracking-widest text-xs">
+              Special Coverage
+            </span>
+            <span id="heroSeasonLabel" class="font-display uppercase tracking-wider text-sm sm:text-base text-slate-200 font-bold">
+              FLDL Championship Week
+            </span>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <i class="fa-regular fa-calendar-check text-amber-400"></i>
+            <span id="heroEventDate">Thursday Night • Live Pre-Finals Sitdown</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-stone-200">
+
+          <!-- Left 7 Cols: Matchup Podium + Live Total Counter + Editorial Intro -->
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-stone-50/80 to-white">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-press-red mb-2">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <span>Pre-Finals Press Conference</span>
+              </div>
+
+              <h2 id="heroEventTitle" class="font-serif font-bold text-3xl sm:text-4xl text-ink-950 leading-tight">
+                Finals Opening Night: Media Day
+              </h2>
+
+              <p class="mt-3 text-stone-600 text-sm sm:text-base leading-relaxed">
+                Before lineups lock for the FLDL Championship, both Finals managers take the podium in our annual Super Bowl-style Media Day sitdown. League members and fans can submit press questions below—all questions stay sealed inside the Commissioner's vault until the microphones go live.
+              </p>
+
+              <!-- Matchup Podium Cards -->
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-11 items-center gap-3">
+                <!-- Finalist A Card -->
+                <div class="sm:col-span-5 border border-stone-200 bg-white rounded-sm p-4 relative overflow-hidden">
+                  <div id="teamABar" class="absolute top-0 left-0 bottom-0 w-1.5" style="background-color:#0f766e;"></div>
+                  <div class="pl-2">
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-stone-400">Finalist Podium A</div>
+                    <div id="displayTeamAName" class="font-display font-extrabold text-2xl uppercase text-ink-950 truncate mt-0.5">
+                      Flint Tropics
+                    </div>
+                    <div id="displayTeamARecord" class="text-xs font-semibold text-stone-500 mt-0.5">
+                      11-3 • #1 Seed
+                    </div>
+                  </div>
+                </div>
+
+                <!-- VS Badge -->
+                <div class="sm:col-span-1 flex justify-center">
+                  <span class="w-9 h-9 rounded-full bg-ink-950 text-white font-display font-bold text-sm flex items-center justify-center">
+                    VS
+                  </span>
+                </div>
+
+                <!-- Finalist B Card -->
+                <div class="sm:col-span-5 border border-stone-200 bg-white rounded-sm p-4 relative overflow-hidden">
+                  <div id="teamBBar" class="absolute top-0 left-0 bottom-0 w-1.5" style="background-color:#c2410c;"></div>
+                  <div class="pl-2">
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-stone-400">Finalist Podium B</div>
+                    <div id="displayTeamBName" class="font-display font-extrabold text-2xl uppercase text-ink-950 truncate mt-0.5">
+                      Lebron Toon Squad
+                    </div>
+                    <div id="displayTeamBRecord" class="text-xs font-semibold text-stone-500 mt-0.5">
+                      10-4 • #2 Seed
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PUBLIC SEALED PRESS VAULT COUNTER (Only Total Count Shown to Visitors!) -->
+            <div class="mt-8 pt-6 border-t border-stone-200">
+              <div class="bg-paper-100 border border-stone-300 rounded-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-sm bg-ink-950 text-white flex flex-col items-center justify-center shrink-0">
+                    <span id="publicQuestionCount" class="font-display font-extrabold text-3xl leading-none">--</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold uppercase tracking-wider text-lg text-ink-950">
+                        Questions in the Sealed Press Pool
+                      </span>
+                      <button onclick="loadPublicData(true)" title="Refresh live count"
+                        class="text-stone-400 hover:text-ink-950 transition-colors text-xs">
+                        <i id="publicRefreshIcon" class="fa-solid fa-rotate"></i>
+                      </button>
+                    </div>
+                    <p class="text-xs text-stone-600 mt-0.5">
+                      <i class="fa-solid fa-lock text-stone-400 mr-1"></i>
+                      Submitted questions are hidden from the public and accessible exclusively to the Commissioner.
+                    </p>
+                  </div>
+                </div>
+
+                <div id="submissionStatusPill"
+                  class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold uppercase tracking-wider">
+                  Submissions Open
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Submit a Media Day Question Form -->
+          <div class="lg:col-span-5 p-6 sm:p-8 bg-white">
+            <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-stone-500">Official Press Pass</span>
+                <h3 class="font-display font-extrabold text-2xl uppercase text-ink-950">
+                  Submit a Podium Question
+                </h3>
+              </div>
+              <i class="fa-solid fa-id-badge text-2xl text-stone-300"></i>
+            </div>
+
+            <!-- Closed Notice (Hidden when open) -->
+            <div id="submissionsClosedBox" class="hidden mt-6 bg-stone-100 border border-stone-300 rounded-sm p-6 text-center">
+              <i class="fa-solid fa-microphone-slash text-2xl text-stone-400 mb-2"></i>
+              <h4 class="font-serif font-bold text-lg text-ink-950">Press Pool Closed</h4>
+              <p class="text-xs text-stone-600 mt-1">
+                Question submissions for this year's Media Day have locked. Tune in for the Finals sitdown!
+              </p>
+            </div>
+
+            <!-- Active Question Submission Form -->
+            <form id="questionSubmitForm" onsubmit="submitMediaQuestion(event)" class="mt-5 space-y-4">
+              <!-- Target Selector -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  Direct Question To
+                </label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" onclick="selectRecipient('both')" id="recipBtn-both"
+                    class="recip-btn px-2.5 py-2 rounded-sm border text-xs font-bold truncate bg-ink-950 text-white border-ink-950 transition-colors">
+                    Both Finalists
+                  </button>
+                  <button type="button" onclick="selectRecipient('teamA')" id="recipBtn-teamA"
+                    class="recip-btn px-2.5 py-2 rounded-sm border text-xs font-semibold truncate bg-paper-50 text-stone-700 border-stone-300 hover:border-stone-400 transition-colors">
+                    Finalist A
+                  </button>
+                  <button type="button" onclick="selectRecipient('teamB')" id="recipBtn-teamB"
+                    class="recip-btn px-2.5 py-2 rounded-sm border text-xs font-semibold truncate bg-paper-50 text-stone-700 border-stone-300 hover:border-stone-400 transition-colors">
+                    Finalist B
+                  </button>
+                </div>
+              </div>
+
+              <!-- Optional Reporter Name -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="reporterNameInput" class="text-xs font-bold uppercase tracking-wider text-stone-700">
+                    Reporter / Manager Name <span class="text-stone-400 font-normal">(Optional)</span>
+                  </label>
+                  <button type="button" onclick="setAnonymousReporter()"
+                    class="text-[11px] text-press-red hover:underline font-semibold">
+                    Stay Anonymous
+                  </button>
+                </div>
+                <input id="reporterNameInput" type="text" maxlength="60"
+                  placeholder="e.g. Sandlot Beat Writer or leave blank for Anonymous"
+                  class="w-full bg-paper-50 border border-stone-300 rounded-sm px-3 py-2 text-sm text-ink-950 placeholder-stone-400 focus:outline-none focus:border-ink-950 focus:bg-white transition-colors" />
+              </div>
+
+              <!-- Question Textarea -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="questionInput" class="text-xs font-bold uppercase tracking-wider text-stone-700">
+                    Your Media Day Question
+                  </label>
+                  <span id="charCounter" class="text-[11px] text-stone-400 font-mono">0 / 600</span>
+                </div>
+                <textarea id="questionInput" rows="4" maxlength="600" required
+                  oninput="updateCharCount()"
+                  placeholder="Put the finalists on the spot—ask about lineup decisions, group-chat receipts, trade regrets, or championship guarantees..."
+                  class="w-full bg-paper-50 border border-stone-300 rounded-sm px-3 py-2.5 text-sm text-ink-950 placeholder-stone-400 focus:outline-none focus:border-ink-950 focus:bg-white transition-colors resize-y"></textarea>
+
+                <!-- Inspiration Prompt Chips -->
+                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] text-stone-400 mr-0.5">Prompts:</span>
+                  <button type="button" onclick="insertPromptIdea('What move this season are you still losing sleep over heading into the Finals?')"
+                    class="text-[11px] px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-stone-600 transition-colors">
+                    Biggest regret?
+                  </button>
+                  <button type="button" onclick="insertPromptIdea('Give us your boldest guarantee for Sunday—by how many points are you winning this title?')"
+                    class="text-[11px] px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-stone-600 transition-colors">
+                    Score guarantee
+                  </button>
+                  <button type="button" onclick="insertPromptIdea('Which matchup on your opponent’s roster scares you the most, even if you won’t admit it in the group chat?')"
+                    class="text-[11px] px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-stone-600 transition-colors">
+                    Secret fear
+                  </button>
+                </div>
+              </div>
+
+              <!-- Feedback Banner -->
+              <div id="submitFeedbackBox" class="hidden rounded-sm px-3.5 py-2.5 text-xs font-medium"></div>
+
+              <!-- Submit Button -->
+              <button id="submitQuestionBtn" type="submit"
+                class="w-full py-3 px-4 rounded-sm bg-press-red hover:bg-red-800 text-white font-display font-bold uppercase tracking-widest text-base transition-colors flex items-center justify-center gap-2 shadow-sm">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                <span>Submit Question to Press Pool</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SPORTS NEWS FRONT PAGE: ARTICLES & WIRE SIDEBAR -->
+    <section aria-label="Fantasy Football News & Columns">
+      <div class="flex items-center justify-between border-b-2 border-ink-950 pb-2 mb-6">
+        <h2 id="newsSectionHeading" class="font-display font-extrabold text-2xl uppercase tracking-wider text-ink-950">
+          Latest League Coverage &amp; Fantasy Columns
+        </h2>
+        <span class="text-xs text-stone-500 font-serif italic hidden sm:inline">
+          Click any story to read full coverage
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Main Editorial Feed (8 Columns) -->
+        <div id="articlesGridContainer" class="lg:col-span-8 space-y-8"></div>
+
+        <!-- Right Newspaper Rail / League Wire (4 Columns) -->
+        <aside class="lg:col-span-4 space-y-6 lg:border-l lg:border-stone-200 lg:pl-8">
+          <!-- Wire Briefs Widget -->
+          <div class="bg-white border border-stone-200 rounded-sm p-5">
+            <div class="flex items-center justify-between border-b border-stone-200 pb-2.5 mb-4">
+              <h3 class="font-display font-extrabold text-lg uppercase tracking-wider text-ink-950">
+                FLDL News Wire
+              </h3>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 bg-red-50 text-press-red rounded-sm">
+                Briefs
+              </span>
+            </div>
+            <ul id="quickHeadlinesList" class="divide-y divide-stone-200 text-sm"></ul>
+          </div>
+
+          <!-- How Media Day Works Box -->
+          <div class="bg-paper-100 border border-stone-300 rounded-sm p-5">
+            <h3 class="font-display font-extrabold text-lg uppercase tracking-wider text-ink-950 mb-2">
+              About Finals Media Day
+            </h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Every season before Championship Kickoff, the two surviving FLDL finalists sit down to face questions submitted by fellow managers.
+            </p>
+            <ol class="mt-3 space-y-2 text-xs text-stone-700">
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-press-red">01.</span>
+                <span>Submit questions anonymously or with your press byline above.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-press-red">02.</span>
+                <span>Only the total submission count is visible publicly so finalists can't rehearse answers.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-press-red">03.</span>
+                <span>The Commissioner unlocks the press vault live during the pre-Finals sitdown.</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Cross-Link to FLDL Draft Lottery -->
+          <div class="bg-ink-950 text-white rounded-sm p-5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">FLDL Companion App</div>
+            <h3 class="font-display font-bold text-xl uppercase mt-1">
+              Official Draft Lottery Simulator
+            </h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Eliminated from the bracket? Run weighted lottery odds and 10,000-draw Monte Carlo simulations for next season's #1 pick.
+            </p>
+            <a href="../draft-lottery/index.html"
+              class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white text-ink-950 hover:bg-stone-200 px-3.5 py-2 rounded-sm transition-colors">
+              <span>Launch Draft Lottery</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="mt-16 bg-ink-950 text-slate-400 border-t border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="font-serif font-bold text-white text-base">THE FLDL WIRE</span>
+        <span class="mx-2 text-slate-700">•</span>
+        <span>Championship Media Day &amp; Fantasy Football News Desk</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#media-day-desk" class="hover:text-white transition-colors">Submit Question</a>
+        <a href="../draft-lottery/index.html" class="hover:text-white transition-colors">Draft Lottery</a>
+        <button onclick="handleAdminButtonClick()" class="hover:text-white transition-colors">
+          Commissioner Portal
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       MODAL 1: ARTICLE READER MODAL
+       ==================================================================== -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+    onclick="if(event.target === this) closeArticleModal()">
+    <div class="bg-paper-50 max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-sm shadow-2xl border border-stone-300">
+      <div class="sticky top-0 bg-paper-50/95 backdrop-blur border-b border-stone-200 px-6 py-3.5 flex items-center justify-between z-10">
+        <span id="modalArticleTag" class="text-xs font-bold uppercase tracking-widest text-press-red">COLUMN</span>
+        <button onclick="closeArticleModal()" class="text-stone-500 hover:text-ink-950 text-lg px-2">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <article class="p-6 sm:p-10">
+        <h2 id="modalArticleTitle" class="font-serif font-bold text-3xl sm:text-4xl text-ink-950 leading-tight"></h2>
+        <p id="modalArticleSubtitle" class="mt-3 text-base sm:text-lg text-stone-600 font-serif italic"></p>
+        <div class="mt-4 pb-5 border-b border-stone-200 flex flex-wrap items-center gap-2 text-xs text-stone-500">
+          <span id="modalArticleAuthor" class="font-bold text-ink-950"></span>
+          <span>•</span>
+          <span id="modalArticleRole"></span>
+          <span>•</span>
+          <span id="modalArticleMeta"></span>
+        </div>
+        <figure class="my-6">
+          <img id="modalArticleImg" src="" alt="" class="w-full h-64 sm:h-80 object-cover rounded-sm border border-stone-200" />
+          <figcaption id="modalArticleCaption" class="mt-2 text-xs text-stone-500 italic"></figcaption>
+        </figure>
+        <div id="modalArticleBody" class="space-y-4 text-stone-800 font-serif text-lg leading-relaxed"></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 2: COMMISSIONER LOGIN MODAL
+       ==================================================================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+    onclick="if(event.target === this) closeAdminLoginModal()">
+    <div class="bg-slate-900 text-white max-w-md w-full rounded-md border border-slate-700 shadow-2xl p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-widest">
+          <i class="fa-solid fa-lock"></i>
+          <span>Commissioner Access</span>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <h3 class="font-display font-bold text-2xl uppercase mt-3">Unlock Media Day Press Vault</h3>
+      <p class="text-xs text-slate-400 mt-1">
+        Enter the Commissioner passcode to read all submitted Media Day questions and manage the Finals matchup.
+      </p>
+      <form onsubmit="submitAdminLogin(event)" class="mt-4 space-y-4">
+        <div>
+          <label for="adminPasscodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Admin Passcode
+          </label>
+          <input id="adminPasscodeInput" type="password" required
+            placeholder="Enter commissioner passcode..."
+            class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+          <p id="previewPasscodeHint" class="hidden text-[11px] text-amber-300/90 mt-1.5">
+            Preview Mode active: use passcode <code class="bg-slate-800 px-1.5 py-0.5 rounded">fldl2026</code> to test locally.
+          </p>
+        </div>
+        <div id="adminLoginError" class="hidden text-xs text-red-400 bg-red-950/60 border border-red-800/60 rounded px-3 py-2"></div>
+        <button id="adminLoginSubmitBtn" type="submit"
+          class="w-full py-2.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors">
+          Verify &amp; Open Vault
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 3: LIVE PODIUM / TELEPROMPTER PRESENTATION MODE (ADMIN ONLY)
+       ==================================================================== -->
+  <div id="podiumModal" class="hidden fixed inset-0 z-50 bg-ink-950 text-white flex flex-col justify-between p-6 sm:p-12">
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between border-b border-slate-800 pb-4">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 bg-press-red text-white font-display font-bold uppercase tracking-widest text-xs">
+          Live Podium Mode
+        </span>
+        <span id="podiumCounterLabel" class="text-sm text-slate-400 font-mono">Question 1 of 1</span>
+      </div>
+      <button onclick="closePodiumMode()"
+        class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold uppercase tracking-wider">
+        Exit Podium <i class="fa-solid fa-xmark ml-1"></i>
+      </button>
+    </div>
+
+    <div class="max-w-4xl w-full mx-auto my-auto py-8 text-center">
+      <div id="podiumTargetBadge"
+        class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-display font-bold uppercase tracking-widest text-sm mb-6">
+        FOR BOTH FINALISTS
+      </div>
+      <blockquote id="podiumQuestionText"
+        class="font-serif text-3xl sm:text-5xl font-bold leading-snug text-white">
+      </blockquote>
+      <div id="podiumReporterByline" class="mt-8 text-base text-slate-400 font-serif italic"></div>
+      <div id="podiumAskedBadge" class="mt-4 text-xs font-bold uppercase tracking-widest text-emerald-400 hidden">
+        <i class="fa-solid fa-circle-check mr-1"></i> Marked as Asked
+      </div>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5">
+      <button onclick="stepPodium(-1)"
+        class="px-5 py-2.5 rounded bg-slate-800 hover:bg-slate-700 font-bold text-xs uppercase tracking-wider">
+        &larr; Previous
+      </button>
+      <button id="podiumMarkAskedBtn" onclick="toggleCurrentPodiumAsked()"
+        class="px-6 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider">
+        Mark Question as Asked
+      </button>
+      <button onclick="stepPodium(1)"
+        class="px-5 py-2.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider">
+        Next Question &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 4: 2-MINUTE GOOGLE SHEETS SETUP HELPER
+       ==================================================================== -->
+  <div id="setupModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+    onclick="if(event.target === this) closeSetupModal()">
+    <div class="bg-white max-w-xl w-full rounded-md shadow-2xl border border-stone-300 p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <h3 class="font-display font-extrabold text-2xl uppercase text-ink-950">
+          Connect Shared Google Sheet Backend
+        </h3>
+        <button onclick="closeSetupModal()" class="text-stone-400 hover:text-ink-950">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <ol class="mt-4 space-y-3 text-sm text-stone-700 list-decimal list-inside">
+        <li>Create a new blank Google Sheet in Google Drive (e.g. <strong>FLDL Media Day</strong>).</li>
+        <li>In your Google Sheet, click <strong>Extensions &rarr; Apps Script</strong>.</li>
+        <li>Open <code class="bg-stone-100 px-1.5 py-0.5 rounded text-xs">media-day/google-apps-script.js</code>, copy all of its code into <code class="bg-stone-100 px-1.5 py-0.5 rounded text-xs">Code.gs</code>, and set your custom <code class="bg-stone-100 px-1.5 py-0.5 rounded text-xs">ADMIN_PASSCODE</code> at line 26.</li>
+        <li>Click <strong>Deploy &rarr; New deployment</strong>, choose type <strong>Web app</strong>, set <em>Execute as: Me</em> and <em>Who has access: Anyone</em>, then click <strong>Deploy</strong>.</li>
+        <li>Copy the generated Web App URL (<code class="bg-stone-100 px-1.5 py-0.5 rounded text-xs">https://script.google.com/macros/s/.../exec</code>).</li>
+        <li>Paste that URL into <code class="bg-stone-100 px-1.5 py-0.5 rounded text-xs">googleScriptUrl</code> inside <code class="bg-stone-100 px-1.5 py-0.5 rounded text-xs">media-day/config.js</code> and push to GitHub!</li>
+      </ol>
+      <div class="mt-5 p-3 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-900">
+        Once <code class="font-mono">googleScriptUrl</code> is saved in <code class="font-mono">config.js</code>, every league member visiting the site sees the live shared question count, while question contents stay locked behind your Commissioner passcode.
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       SCRIPTS: CONFIG, ARTICLES & APP CONTROLLER
+       ==================================================================== -->
+  <script src="./config.js"></script>
+  <script src="./articles.js"></script>
+  <script>
+    /* ======================================================================
+       STATE & CONFIGURATION
+       ====================================================================== */
+    const CFG = window.FLDL_CONFIG || {};
+    const API_URL = (CFG.googleScriptUrl || '').trim();
+    const IS_LIVE_BACKEND = API_URL.length > 0;
+
+    // Local preview storage keys (used ONLY when googleScriptUrl is blank)
+    const PREVIEW_QUESTIONS_KEY = 'fldl_mediaday_preview_questions';
+    const PREVIEW_SETTINGS_KEY = 'fldl_mediaday_preview_settings';
+
+    let currentSettings = Object.assign({}, CFG.defaultSettings);
+    let totalQuestionsCount = 0;
+    let selectedRecipient = 'both';
+    let activeCategory = 'ALL';
+
+    // Admin session state (kept in memory / sessionStorage only)
+    let adminPasscode = sessionStorage.getItem('fldl_admin_passcode') || '';
+    let adminQuestions = [];
+    let podiumQuestions = [];
+    let podiumIndex = 0;
+
+    /* ======================================================================
+       INITIALIZATION
+       ====================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initBrandingAndDate();
+      populatePresetDropdowns();
+      renderArticles();
+      renderQuickHeadlines();
+      loadPublicData(false);
+
+      if (!IS_LIVE_BACKEND) {
+        document.getElementById('setupBanner').classList.remove('hidden');
+        document.getElementById('previewPasscodeHint').classList.remove('hidden');
+        document.getElementById('syncStatusDot').className = 'w-2 h-2 rounded-full bg-amber-500';
+        document.getElementById('syncStatusLabel').textContent = 'LOCAL PREVIEW';
+      }
+
+      if (adminPasscode) {
+        verifyAndLoadAdmin(adminPasscode, true);
+      }
+
+      // Poll live public count every 45 seconds when connected
+      if (IS_LIVE_BACKEND) {
+        setInterval(() => loadPublicData(false), 45000);
+      }
+    });
+
+    function initBrandingAndDate() {
+      if (CFG.networkName) document.getElementById('networkTitle').textContent = CFG.networkName;
+      if (CFG.networkTagline) document.getElementById('networkSubtitle').textContent = CFG.networkTagline;
+      if (CFG.editionLabel) document.getElementById('editionLabelDisplay').textContent = CFG.editionLabel;
+
+      const now = new Date();
+      const formatted = now.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      document.getElementById('currentDateDisplay').textContent = formatted;
+    }
+
+    function populatePresetDropdowns() {
+      const selects = document.querySelectorAll('#adminTab-settings select');
+      const teams = CFG.fldlTeams || [];
+      selects.forEach(sel => {
+        teams.forEach((t, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = t.name;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    function applyTeamPreset(side, idxStr) {
+      if (idxStr === '') return;
+      const team = (CFG.fldlTeams || [])[Number(idxStr)];
+      if (!team) return;
+      document.getElementById(`setTeam${side}Name`).value = team.name;
+      document.getElementById(`setTeam${side}Color`).value = team.color;
+    }
+
+    /* ======================================================================
+       BACKEND API ADAPTER (Google Apps Script + Seamless Local Preview)
+       ====================================================================== */
+    async function callBackend(payload) {
+      if (IS_LIVE_BACKEND) {
+        // Use text/plain JSON POST so browser skips CORS OPTIONS preflight (required by Google Apps Script)
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await response.json();
+      }
+
+      // ---- Local Preview Fallback (only before user sets googleScriptUrl) ----
+      return runLocalPreviewAction(payload);
+    }
+
+    function runLocalPreviewAction(payload) {
+      const action = payload.action || 'public';
+      let questions = [];
+      try {
+        questions = JSON.parse(localStorage.getItem(PREVIEW_QUESTIONS_KEY) || '[]');
+      } catch (e) { questions = []; }
+
+      let settings = Object.assign({}, CFG.defaultSettings);
+      try {
+        const savedS = JSON.parse(localStorage.getItem(PREVIEW_SETTINGS_KEY) || 'null');
+        if (savedS) Object.assign(settings, savedS);
+      } catch (e) {}
+
+      if (action === 'public') {
+        return { ok: true, totalQuestions: questions.length, settings };
+      }
+
+      if (action === 'submitQuestion') {
+        if (String(settings.submissionsOpen) !== 'true') {
+          return { ok: false, error: 'The Media Day press pool is currently closed.' };
+        }
+        const q = String(payload.question || '').trim();
+        if (q.length < 5) return { ok: false, error: 'Please enter at least 5 characters.' };
+
+        let targetLabel = 'Both Finalists';
+        if (payload.targetKey === 'teamA') targetLabel = settings.teamAName;
+        if (payload.targetKey === 'teamB') targetLabel = settings.teamBName;
+
+        questions.unshift({
+          id: 'prev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          timestamp: new Date().toISOString(),
+          targetKey: payload.targetKey || 'both',
+          targetLabel,
+          submittedBy: String(payload.submittedBy || '').trim() || 'Anonymous Reporter',
+          question: q,
+          starred: false,
+          asked: false
+        });
+        localStorage.setItem(PREVIEW_QUESTIONS_KEY, JSON.stringify(questions));
+        return { ok: true, totalQuestions: questions.length };
+      }
+
+      // Verify preview admin passcode
+      if (payload.passcode !== (CFG.localPreviewPasscode || 'fldl2026')) {
+        return { ok: false, unauthorized: true, error: 'Invalid Commissioner passcode.' };
+      }
+
+      if (action === 'adminLoad') {
+        return { ok: true, totalQuestions: questions.length, questions, settings };
+      }
+
+      if (action === 'adminToggleQuestion') {
+        const item = questions.find(x => x.id === payload.id);
+        if (item) {
+          if (payload.field === 'starred') item.starred = !item.starred;
+          else item.asked = !item.asked;
+          localStorage.setItem(PREVIEW_QUESTIONS_KEY, JSON.stringify(questions));
+        }
+        return { ok: true, totalQuestions: questions.length, questions, settings };
+      }
+
+      if (action === 'adminDeleteQuestion') {
+        questions = questions.filter(x => x.id !== payload.id);
+        localStorage.setItem(PREVIEW_QUESTIONS_KEY, JSON.stringify(questions));
+        return { ok: true, totalQuestions: questions.length, questions, settings };
+      }
+
+      if (action === 'adminClearAll') {
+        questions = [];
+        localStorage.setItem(PREVIEW_QUESTIONS_KEY, JSON.stringify(questions));
+        return { ok: true, totalQuestions: 0, questions: [], settings };
+      }
+
+      if (action === 'adminSaveSettings') {
+        Object.assign(settings, payload.settings || {});
+        localStorage.setItem(PREVIEW_SETTINGS_KEY, JSON.stringify(settings));
+        return { ok: true, totalQuestions: questions.length, questions, settings };
+      }
+
+      return { ok: false, error: 'Unknown action' };
+    }
+
+    /* ======================================================================
+       PUBLIC VIEW: LOAD COUNT & SUBMIT QUESTION
+       ====================================================================== */
+    async function loadPublicData(animateIcon) {
+      const icon = document.getElementById('publicRefreshIcon');
+      if (animateIcon && icon) icon.classList.add('fa-spin');
+      try {
+        let data;
+        if (IS_LIVE_BACKEND) {
+          const res = await fetch(API_URL + '?action=public', { cache: 'no-store' });
+          data = await res.json();
+        } else {
+          data = await callBackend({ action: 'public' });
+        }
+
+        if (data && data.ok) {
+          if (data.settings) {
+            currentSettings = Object.assign({}, CFG.defaultSettings, data.settings);
+          }
+          updatePublicUI(data.totalQuestions);
+        }
+      } catch (err) {
+        console.error('Failed to load public Media Day state:', err);
+      } finally {
+        if (animateIcon && icon) setTimeout(() => icon.classList.remove('fa-spin'), 350);
+      }
+    }
+
+    function updatePublicUI(count) {
+      totalQuestionsCount = Number(count) || 0;
+
+      document.getElementById('publicQuestionCount').textContent = String(totalQuestionsCount);
+      document.getElementById('headerQuestionCountBadge').textContent =
+        `${totalQuestionsCount} ${totalQuestionsCount === 1 ? 'Question' : 'Questions'}`;
+
+      const s = currentSettings;
+      document.getElementById('heroSeasonLabel').textContent = s.seasonLabel;
+      document.getElementById('heroEventTitle').textContent = s.eventTitle;
+      document.getElementById('heroEventDate').textContent = s.eventDate;
+
+      document.getElementById('displayTeamAName').textContent = s.teamAName;
+      document.getElementById('displayTeamARecord').textContent = s.teamARecord;
+      document.getElementById('teamABar').style.backgroundColor = s.teamAColor || '#0f766e';
+
+      document.getElementById('displayTeamBName').textContent = s.teamBName;
+      document.getElementById('displayTeamBRecord').textContent = s.teamBRecord;
+      document.getElementById('teamBBar').style.backgroundColor = s.teamBColor || '#c2410c';
+
+      document.getElementById('recipBtn-teamA').textContent = s.teamAName;
+      document.getElementById('recipBtn-teamB').textContent = s.teamBName;
+
+      document.getElementById('topTickerText').textContent =
+        `${s.seasonLabel}: ${s.teamAName} vs. ${s.teamBName} — ${totalQuestionsCount} ${totalQuestionsCount === 1 ? 'question' : 'questions'} locked in the Media Day press pool.`;
+
+      const isOpen = String(s.submissionsOpen).toLowerCase() === 'true';
+      const pill = document.getElementById('submissionStatusPill');
+      const form = document.getElementById('questionSubmitForm');
+      const closedBox = document.getElementById('submissionsClosedBox');
+
+      if (isOpen) {
+        pill.textContent = 'Submissions Open';
+        pill.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold uppercase tracking-wider';
+        form.classList.remove('hidden');
+        closedBox.classList.add('hidden');
+      } else {
+        pill.textContent = 'Press Pool Closed';
+        pill.className = 'px-3 py-1 rounded-full bg-stone-200 text-stone-700 border border-stone-300 text-xs font-bold uppercase tracking-wider';
+        form.classList.add('hidden');
+        closedBox.classList.remove('hidden');
+      }
+    }
+
+    function selectRecipient(key) {
+      selectedRecipient = key;
+      ['both', 'teamA', 'teamB'].forEach(k => {
+        const btn = document.getElementById(`recipBtn-${k}`);
+        if (k === key) {
+          btn.className = 'recip-btn px-2.5 py-2 rounded-sm border text-xs font-bold truncate bg-ink-950 text-white border-ink-950 transition-colors';
+        } else {
+          btn.className = 'recip-btn px-2.5 py-2 rounded-sm border text-xs font-semibold truncate bg-paper-50 text-stone-700 border-stone-300 hover:border-stone-400 transition-colors';
+        }
+      });
+    }
+
+    function setAnonymousReporter() {
+      const input = document.getElementById('reporterNameInput');
+      input.value = '';
+      input.placeholder = 'Submitting anonymously as credentialed press';
+    }
+
+    function updateCharCount() {
+      const val = document.getElementById('questionInput').value || '';
+      document.getElementById('charCounter').textContent = `${val.length} / 600`;
+    }
+
+    function insertPromptIdea(text) {
+      const box = document.getElementById('questionInput');
+      box.value = text;
+      box.focus();
+      updateCharCount();
+    }
+
+    async function submitMediaQuestion(event) {
+      event.preventDefault();
+      const btn = document.getElementById('submitQuestionBtn');
+      const questionEl = document.getElementById('questionInput');
+      const reporterEl = document.getElementById('reporterNameInput');
+
+      const question = questionEl.value.trim();
+      if (question.length < 5) {
+        showSubmitFeedback('Please write a complete question (at least 5 characters).', true);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i><span>Sending to Vault...</span>';
+
+      try {
+        const res = await callBackend({
+          action: 'submitQuestion',
+          targetKey: selectedRecipient,
+          submittedBy: reporterEl.value.trim(),
+          question
+        });
+
+        if (!res || !res.ok) {
+          showSubmitFeedback((res && res.error) || 'Unable to submit question right now.', true);
+        } else {
+          questionEl.value = '';
+          updateCharCount();
+          updatePublicUI(res.totalQuestions);
+          showSubmitFeedback('Question sealed in the Commissioner’s Media Day vault! Submit another anytime.', false);
+          if (adminPasscode) {
+            refreshAdminVault();
+          }
+        }
+      } catch (err) {
+        showSubmitFeedback('Network error submitting question. Check your connection and try again.', true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i><span>Submit Question to Press Pool</span>';
+      }
+    }
+
+    function showSubmitFeedback(msg, isError) {
+      const box = document.getElementById('submitFeedbackBox');
+      box.textContent = msg;
+      box.className = isError
+        ? 'rounded-sm px-3.5 py-2.5 text-xs font-medium bg-red-50 text-red-800 border border-red-200'
+        : 'rounded-sm px-3.5 py-2.5 text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-300';
+      box.classList.remove('hidden');
+    }
+
+    /* ======================================================================
+       NEWS ARTICLES & HEADLINES RENDERING
+       ====================================================================== */
+    function filterCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll('.nav-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'nav-cat-btn px-3 py-1.5 rounded-sm bg-ink-950 text-white transition-colors';
+        } else {
+          btn.className = 'nav-cat-btn px-3 py-1.5 rounded-sm text-stone-700 hover:bg-stone-200/70 transition-colors';
+        }
+      });
+
+      const heading = document.getElementById('newsSectionHeading');
+      heading.textContent = category === 'ALL'
+        ? 'Latest League Coverage & Fantasy Columns'
+        : `${category} — FLDL Editorial Desk`;
+
+      renderArticles();
+    }
+
+    function renderArticles() {
+      const container = document.getElementById('articlesGridContainer');
+      const all = window.FLDL_ARTICLES || [];
+      const list = activeCategory === 'ALL'
+        ? all
+        : all.filter(a => a.category === activeCategory);
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-stone-200 rounded-sm p-8 text-center text-stone-500 text-sm">
+            No stories filed under this section yet. Add articles anytime in <code>media-day/articles.js</code>.
+          </div>
+        `;
+        return;
+      }
+
+      const [lead, ...rest] = list;
+      let html = `
+        <article onclick="openArticleModal('${escapeAttr(lead.id)}')"
+          class="group cursor-pointer bg-white border border-stone-200 rounded-sm overflow-hidden editorial-shadow hover:border-stone-400 transition-colors">
+          <div class="aspect-[16/9] overflow-hidden bg-stone-200">
+            <img src="${escapeAttr(lead.imageUrl)}" alt="${escapeAttr(lead.title)}"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+          </div>
+          <div class="p-6 sm:p-7">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-press-red">
+              <span>${escapeHtml(lead.tag || lead.category)}</span>
+              <span class="text-stone-300">•</span>
+              <span class="text-stone-500 font-semibold">${escapeHtml(lead.readTime)}</span>
+            </div>
+            <h3 class="mt-2 font-serif font-bold text-2xl sm:text-3xl text-ink-950 group-hover:text-press-red transition-colors leading-snug">
+              ${escapeHtml(lead.title)}
+            </h3>
+            <p class="mt-2.5 text-stone-600 text-sm sm:text-base leading-relaxed">
+              ${escapeHtml(lead.subtitle)}
+            </p>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+              <span>By <strong class="text-ink-950">${escapeHtml(lead.author)}</strong> • ${escapeHtml(lead.publishedAt)}</span>
+              <span class="font-bold uppercase tracking-wider text-ink-950 group-hover:text-press-red">Read Story &rarr;</span>
+            </div>
+          </div>
+        </article>
+      `;
+
+      if (rest.length > 0) {
+        html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
+        rest.forEach(art => {
+          html += `
+            <article onclick="openArticleModal('${escapeAttr(art.id)}')"
+              class="group cursor-pointer bg-white border border-stone-200 rounded-sm overflow-hidden hover:border-stone-400 transition-colors flex flex-col justify-between">
+              <div>
+                <div class="h-44 overflow-hidden bg-stone-200">
+                  <img src="${escapeAttr(art.imageUrl)}" alt="${escapeAttr(art.title)}"
+                    class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                </div>
+                <div class="p-5">
+                  <div class="text-[11px] font-bold uppercase tracking-widest text-press-red">
+                    ${escapeHtml(art.tag || art.category)}
+                  </div>
+                  <h3 class="mt-1.5 font-serif font-bold text-xl text-ink-950 group-hover:text-press-red transition-colors leading-snug">
+                    ${escapeHtml(art.title)}
+                  </h3>
+                  <p class="mt-2 text-stone-600 text-xs sm:text-sm leading-relaxed line-clamp-3">
+                    ${escapeHtml(art.subtitle)}
+                  </p>
+                </div>
+              </div>
+              <div class="px-5 pb-4 pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+                <span><strong>${escapeHtml(art.author)}</strong> • ${escapeHtml(art.publishedAt)}</span>
+                <span>${escapeHtml(art.readTime)}</span>
+              </div>
+            </article>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderQuickHeadlines() {
+      const listEl = document.getElementById('quickHeadlinesList');
+      const items = window.FLDL_QUICK_HEADLINES || [];
+      listEl.innerHTML = items.map(item => `
+        <li class="py-3 first:pt-0 last:pb-0">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-press-red block mb-0.5">
+            ${escapeHtml(item.tag)}
+          </span>
+          <p class="text-xs text-stone-700 leading-relaxed">${escapeHtml(item.text)}</p>
+        </li>
+      `).join('');
+    }
+
+    function openArticleModal(articleId) {
+      const art = (window.FLDL_ARTICLES || []).find(a => a.id === articleId);
+      if (!art) return;
+      document.getElementById('modalArticleTag').textContent = art.tag || art.category;
+      document.getElementById('modalArticleTitle').textContent = art.title;
+      document.getElementById('modalArticleSubtitle').textContent = art.subtitle;
+      document.getElementById('modalArticleAuthor').textContent = art.author;
+      document.getElementById('modalArticleRole').textContent = art.role || 'FLDL Contributor';
+      document.getElementById('modalArticleMeta').textContent = `${art.publishedAt} • ${art.readTime}`;
+      document.getElementById('modalArticleImg').src = art.imageUrl;
+      document.getElementById('modalArticleImg').alt = art.title;
+      document.getElementById('modalArticleCaption').textContent = art.imageCaption || '';
+      document.getElementById('modalArticleBody').innerHTML = (art.body || [])
+        .map(p => `<p>${escapeHtml(p)}</p>`)
+        .join('');
+      document.getElementById('articleModal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.add('hidden');
+    }
+
+    /* ======================================================================
+       COMMISSIONER / ADMIN VAULT & CONTROLS
+       ====================================================================== */
+    function handleAdminButtonClick() {
+      if (adminPasscode && !document.getElementById('adminDashboardSection').classList.contains('hidden')) {
+        document.getElementById('adminDashboardSection').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      document.getElementById('adminLoginError').classList.add('hidden');
+      document.getElementById('adminPasscodeInput').value = '';
+      document.getElementById('adminLoginModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminPasscodeInput').focus(), 50);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+    }
+
+    async function submitAdminLogin(event) {
+      event.preventDefault();
+      const code = document.getElementById('adminPasscodeInput').value.trim();
+      if (!code) return;
+
+      const btn = document.getElementById('adminLoginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Verifying Passcode...';
+
+      const ok = await verifyAndLoadAdmin(code, false);
+      btn.disabled = false;
+      btn.textContent = 'Verify & Open Vault';
+
+      if (ok) {
+        closeAdminLoginModal();
+        document.getElementById('adminDashboardSection').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    async function verifyAndLoadAdmin(code, silentOnFail) {
+      try {
+        const res = await callBackend({ action: 'adminLoad', passcode: code });
+        if (!res || !res.ok) {
+          if (!silentOnFail) {
+            const errBox = document.getElementById('adminLoginError');
+            errBox.textContent = (res && res.error) || 'Invalid Commissioner passcode.';
+            errBox.classList.remove('hidden');
+          } else {
+            sessionStorage.removeItem('fldl_admin_passcode');
+            adminPasscode = '';
+          }
+          return false;
+        }
+
+        adminPasscode = code;
+        sessionStorage.setItem('fldl_admin_passcode', code);
+        applyAdminState(res);
+        document.getElementById('adminDashboardSection').classList.remove('hidden');
+        document.getElementById('adminNavBtnLabel').textContent = 'Commissioner Vault (Unlocked)';
+        document.getElementById('adminLockIcon').className = 'fa-solid fa-lock-open text-[11px] text-emerald-400';
+        return true;
+      } catch (err) {
+        if (!silentOnFail) {
+          const errBox = document.getElementById('adminLoginError');
+          errBox.textContent = 'Failed to connect to backend. Check your Google Script deployment.';
+          errBox.classList.remove('hidden');
+        }
+        return false;
+      }
+    }
+
+    function logoutAdmin() {
+      adminPasscode = '';
+      adminQuestions = [];
+      sessionStorage.removeItem('fldl_admin_passcode');
+      document.getElementById('adminDashboardSection').classList.add('hidden');
+      document.getElementById('adminNavBtnLabel').textContent = 'Commissioner Login';
+      document.getElementById('adminLockIcon').className = 'fa-solid fa-lock text-[11px] text-amber-400';
+    }
+
+    async function refreshAdminVault() {
+      if (!adminPasscode) return;
+      const icon = document.getElementById('adminRefreshIcon');
+      icon.classList.add('fa-spin');
+      try {
+        const res = await callBackend({ action: 'adminLoad', passcode: adminPasscode });
+        if (res && res.ok) applyAdminState(res);
+      } finally {
+        setTimeout(() => icon.classList.remove('fa-spin'), 350);
+      }
+    }
+
+    function applyAdminState(res) {
+      adminQuestions = res.questions || [];
+      if (res.settings) {
+        currentSettings = Object.assign({}, CFG.defaultSettings, res.settings);
+      }
+      updatePublicUI(res.totalQuestions);
+      populateAdminSettingsForm();
+      renderAdminQuestions();
+    }
+
+    function switchAdminTab(tab) {
+      const qTab = document.getElementById('adminTab-questions');
+      const sTab = document.getElementById('adminTab-settings');
+      const qBtn = document.getElementById('adminTabBtn-questions');
+      const sBtn = document.getElementById('adminTabBtn-settings');
+
+      if (tab === 'questions') {
+        qTab.classList.remove('hidden');
+        sTab.classList.add('hidden');
+        qBtn.className = 'px-4 py-2 rounded text-xs font-bold uppercase tracking-wider bg-slate-800 text-white border border-slate-600';
+        sBtn.className = 'px-4 py-2 rounded text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white hover:bg-slate-800/60';
+      } else {
+        sTab.classList.remove('hidden');
+        qTab.classList.add('hidden');
+        sBtn.className = 'px-4 py-2 rounded text-xs font-bold uppercase tracking-wider bg-slate-800 text-white border border-slate-600';
+        qBtn.className = 'px-4 py-2 rounded text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white hover:bg-slate-800/60';
+      }
+    }
+
+    function getFilteredAdminQuestions() {
+      const targetFilter = document.getElementById('adminTargetFilter').value;
+      const statusFilter = document.getElementById('adminStatusFilter').value;
+      const query = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+
+      return adminQuestions.filter(q => {
+        if (targetFilter !== 'ALL' && q.targetKey !== targetFilter) return false;
+        if (statusFilter === 'unasked' && q.asked) return false;
+        if (statusFilter === 'starred' && !q.starred) return false;
+        if (statusFilter === 'asked' && !q.asked) return false;
+        if (query) {
+          const hay = `${q.question} ${q.submittedBy} ${q.targetLabel}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAdminQuestions() {
+      const s = currentSettings;
+      document.getElementById('adminTotalCountLabel').textContent = String(adminQuestions.length);
+      document.getElementById('statTotal').textContent = String(adminQuestions.length);
+      document.getElementById('statBoth').textContent = String(adminQuestions.filter(q => q.targetKey === 'both').length);
+      document.getElementById('statTeamALabel').textContent = s.teamAName;
+      document.getElementById('statTeamA').textContent = String(adminQuestions.filter(q => q.targetKey === 'teamA').length);
+      document.getElementById('statTeamBLabel').textContent = s.teamBName;
+      document.getElementById('statTeamB').textContent = String(adminQuestions.filter(q => q.targetKey === 'teamB').length);
+      document.getElementById('statRemaining').textContent = String(adminQuestions.filter(q => !q.asked).length);
+
+      document.getElementById('filterOptTeamA').textContent = s.teamAName;
+      document.getElementById('filterOptTeamB').textContent = s.teamBName;
+
+      const filtered = getFilteredAdminQuestions();
+      const container = document.getElementById('adminQuestionsContainer');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-slate-800/40 border border-slate-800 rounded p-8 text-center text-slate-400 text-sm">
+            No submitted questions match the current filter.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        let badgeClass = 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+        let badgeText = 'Both Finalists';
+        if (q.targetKey === 'teamA') {
+          badgeClass = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+          badgeText = s.teamAName || q.targetLabel;
+        } else if (q.targetKey === 'teamB') {
+          badgeClass = 'bg-orange-500/15 text-orange-300 border-orange-500/30';
+          badgeText = s.teamBName || q.targetLabel;
+        }
+
+        const timeLabel = formatTimestamp(q.timestamp);
+        return `
+          <div class="bg-slate-800/75 border ${q.starred ? 'border-amber-400/70' : 'border-slate-700/80'} ${q.asked ? 'opacity-60' : ''} rounded p-4 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider border ${badgeClass}">
+                  For: ${escapeHtml(badgeText)}
+                </span>
+                <span class="text-xs text-slate-300 font-semibold">
+                  <i class="fa-regular fa-user text-slate-500 mr-1"></i>${escapeHtml(q.submittedBy)}
+                </span>
+                <span class="text-[11px] text-slate-500">${escapeHtml(timeLabel)}</span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleQuestionField('${escapeAttr(q.id)}', 'starred')"
+                  title="Star priority question"
+                  class="px-2.5 py-1 rounded text-xs font-semibold border transition-colors ${q.starred ? 'bg-amber-500/20 text-amber-300 border-amber-400/50' : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white'}">
+                  <i class="fa-solid fa-star"></i>
+                </button>
+                <button onclick="toggleQuestionField('${escapeAttr(q.id)}', 'asked')"
+                  class="px-2.5 py-1 rounded text-xs font-semibold border transition-colors ${q.asked ? 'bg-emerald-600/25 text-emerald-300 border-emerald-500/40' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">
+                  <i class="fa-solid fa-check mr-1"></i>${q.asked ? 'Asked' : 'Mark Asked'}
+                </button>
+                <button onclick="deleteQuestion('${escapeAttr(q.id)}')"
+                  title="Delete question"
+                  class="px-2.5 py-1 rounded text-xs bg-slate-900 text-slate-500 hover:text-red-400 border border-slate-700 transition-colors">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-white leading-relaxed whitespace-pre-line">${escapeHtml(q.question)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleQuestionField(id, field) {
+      const res = await callBackend({
+        action: 'adminToggleQuestion',
+        passcode: adminPasscode,
+        id,
+        field
+      });
+      if (res && res.ok) applyAdminState(res);
+    }
+
+    async function deleteQuestion(id) {
+      if (!confirm('Remove this question from the Media Day press pool?')) return;
+      const res = await callBackend({
+        action: 'adminDeleteQuestion',
+        passcode: adminPasscode,
+        id
+      });
+      if (res && res.ok) applyAdminState(res);
+    }
+
+    async function confirmClearAllQuestions() {
+      if (!confirm('Are you sure you want to delete ALL submitted questions? Export a CSV backup first if you want to archive this season.')) return;
+      const res = await callBackend({
+        action: 'adminClearAll',
+        passcode: adminPasscode
+      });
+      if (res && res.ok) applyAdminState(res);
+    }
+
+    function populateAdminSettingsForm() {
+      const s = currentSettings;
+      document.getElementById('setSeasonLabel').value = s.seasonLabel || '';
+      document.getElementById('setEventTitle').value = s.eventTitle || '';
+      document.getElementById('setEventDate').value = s.eventDate || '';
+      document.getElementById('setTeamAName').value = s.teamAName || '';
+      document.getElementById('setTeamARecord').value = s.teamARecord || '';
+      document.getElementById('setTeamAColor').value = s.teamAColor || '#0f766e';
+      document.getElementById('setTeamBName').value = s.teamBName || '';
+      document.getElementById('setTeamBRecord').value = s.teamBRecord || '';
+      document.getElementById('setTeamBColor').value = s.teamBColor || '#c2410c';
+      document.getElementById('setSubmissionsOpen').checked = String(s.submissionsOpen).toLowerCase() === 'true';
+    }
+
+    async function saveAdminSettings(event) {
+      event.preventDefault();
+      const btn = document.getElementById('saveSettingsBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving to Sheet...';
+
+      const newSettings = {
+        seasonLabel: document.getElementById('setSeasonLabel').value.trim(),
+        eventTitle: document.getElementById('setEventTitle').value.trim(),
+        eventDate: document.getElementById('setEventDate').value.trim(),
+        teamAName: document.getElementById('setTeamAName').value.trim(),
+        teamARecord: document.getElementById('setTeamARecord').value.trim(),
+        teamAColor: document.getElementById('setTeamAColor').value,
+        teamBName: document.getElementById('setTeamBName').value.trim(),
+        teamBRecord: document.getElementById('setTeamBRecord').value.trim(),
+        teamBColor: document.getElementById('setTeamBColor').value,
+        submissionsOpen: document.getElementById('setSubmissionsOpen').checked ? 'true' : 'false'
+      };
+
+      try {
+        const res = await callBackend({
+          action: 'adminSaveSettings',
+          passcode: adminPasscode,
+          settings: newSettings
+        });
+        if (res && res.ok) {
+          applyAdminState(res);
+          btn.textContent = 'Saved & Live!';
+          setTimeout(() => { btn.textContent = 'Save & Publish Matchup to All Visitors'; }, 1800);
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function exportQuestionsCSV() {
+      if (!adminQuestions.length) {
+        alert('No questions submitted yet to export.');
+        return;
+      }
+      const headers = ['Timestamp', 'Target', 'SubmittedBy', 'Starred', 'Asked', 'Question'];
+      const rows = adminQuestions.map(q => [
+        q.timestamp,
+        q.targetLabel,
+        q.submittedBy,
+        q.starred ? 'YES' : 'NO',
+        q.asked ? 'YES' : 'NO',
+        q.question
+      ]);
+      const csv = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fldl-media-day-questions-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ======================================================================
+       PODIUM / TELEPROMPTER MODE (FOR LIVE PRE-FINALS SITDOWN)
+       ====================================================================== */
+    function openPodiumMode() {
+      podiumQuestions = getFilteredAdminQuestions();
+      if (podiumQuestions.length === 0) {
+        alert('No questions in the current filter to display on the podium.');
+        return;
+      }
+      podiumIndex = 0;
+      renderPodiumSlide();
+      document.getElementById('podiumModal').classList.remove('hidden');
+    }
+
+    function closePodiumMode() {
+      document.getElementById('podiumModal').classList.add('hidden');
+    }
+
+    function stepPodium(delta) {
+      if (!podiumQuestions.length) return;
+      podiumIndex = (podiumIndex + delta + podiumQuestions.length) % podiumQuestions.length;
+      renderPodiumSlide();
+    }
+
+    function renderPodiumSlide() {
+      const q = podiumQuestions[podiumIndex];
+      if (!q) return;
+      const s = currentSettings;
+      let targetText = 'FOR BOTH FINALISTS';
+      if (q.targetKey === 'teamA') targetText = `FOR ${(s.teamAName || q.targetLabel).toUpperCase()}`;
+      if (q.targetKey === 'teamB') targetText = `FOR ${(s.teamBName || q.targetLabel).toUpperCase()}`;
+
+      document.getElementById('podiumCounterLabel').textContent =
+        `Question ${podiumIndex + 1} of ${podiumQuestions.length}`;
+      document.getElementById('podiumTargetBadge').textContent = targetText;
+      document.getElementById('podiumQuestionText').textContent = `“${q.question}”`;
+      document.getElementById('podiumReporterByline').textContent = `— Submitted by ${q.submittedBy}`;
+
+      const askedBadge = document.getElementById('podiumAskedBadge');
+      const btn = document.getElementById('podiumMarkAskedBtn');
+      if (q.asked) {
+        askedBadge.classList.remove('hidden');
+        btn.textContent = 'Unmark as Asked';
+        btn.className = 'px-6 py-2.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs uppercase tracking-wider';
+      } else {
+        askedBadge.classList.add('hidden');
+        btn.textContent = 'Mark Question as Asked';
+        btn.className = 'px-6 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider';
+      }
+    }
+
+    async function toggleCurrentPodiumAsked() {
+      const q = podiumQuestions[podiumIndex];
+      if (!q) return;
+      await toggleQuestionField(q.id, 'asked');
+      const updated = adminQuestions.find(item => item.id === q.id);
+      if (updated) {
+        podiumQuestions[podiumIndex] = updated;
+        renderPodiumSlide();
+      }
+    }
+
+    /* ======================================================================
+       SETUP MODAL & UTILITIES
+       ====================================================================== */
+    function openSetupModal() {
+      document.getElementById('setupModal').classList.remove('hidden');
+    }
+
+    function closeSetupModal() {
+      document.getElementById('setupModal').classList.add('hidden');
+    }
+
+    function formatTimestamp(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+  </script>
+</body>
+
+</html>
