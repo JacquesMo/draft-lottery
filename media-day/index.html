@@ -1035,8 +1035,8 @@
   <!-- ====================================================================
        SCRIPTS: CONFIG, ARTICLES & APP CONTROLLER
        ==================================================================== -->
-  <script src="./config.js"></script>
-  <script src="./articles.js"></script>
+  <script src="./config.js?v=2"></script>
+  <script src="./articles.js?v=2"></script>
   <script>
     /* ======================================================================
        STATE & CONFIGURATION
@@ -1302,6 +1302,8 @@
       if (IS_LIVE_BACKEND) {
         const response = await fetch(API_URL, {
           method: 'POST',
+          credentials: 'omit',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
@@ -1400,7 +1402,11 @@
       try {
         let data;
         if (IS_LIVE_BACKEND) {
-          const res = await fetch(API_URL + '?action=public', { cache: 'no-store' });
+          const res = await fetch(API_URL + '?action=public&t=' + Date.now(), {
+            credentials: 'omit',
+            redirect: 'follow',
+            cache: 'no-store'
+          });
           data = await res.json();
         } else {
           data = await callBackend({ action: 'public' });
