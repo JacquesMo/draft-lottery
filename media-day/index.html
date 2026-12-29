@@ -12,6 +12,8 @@
     content="Submit your official Media Day questions for The Amonarchy vs. Tetty Beyda and read full Season VIII playoff coverage." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=1" />
+  <link rel="apple-touch-icon" href="./favicon.png?v=1" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1035,8 +1037,8 @@
   <!-- ====================================================================
        SCRIPTS: CONFIG, ARTICLES & APP CONTROLLER
        ==================================================================== -->
-  <script src="./config.js?v=2"></script>
-  <script src="./articles.js?v=2"></script>
+  <script src="./config.js?v=3"></script>
+  <script src="./articles.js?v=3"></script>
   <script>
     /* ======================================================================
        STATE & CONFIGURATION
@@ -1613,12 +1615,13 @@
       }
 
       const [lead, ...rest] = list;
+      const leadContain = lead.imageFit === 'contain';
       let html = `
         <article onclick="openArticleModal('${escapeAttr(lead.id)}')"
           class="group cursor-pointer bg-white border border-stone-200 rounded-sm overflow-hidden editorial-shadow hover:border-stone-400 transition-colors">
-          <div class="aspect-[16/9] overflow-hidden bg-stone-200">
+          <div class="aspect-[16/9] overflow-hidden ${leadContain ? 'bg-[#090d1a]' : 'bg-stone-200'}">
             <img src="${escapeAttr(lead.imageUrl)}" alt="${escapeAttr(lead.title)}"
-              class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+              class="w-full h-full ${leadContain ? 'object-contain' : 'object-cover'} group-hover:scale-[1.02] transition-transform duration-500" />
           </div>
           <div class="p-6 sm:p-7">
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-press-red">
@@ -1643,13 +1646,14 @@
       if (rest.length > 0) {
         html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
         rest.forEach(art => {
+          const isContain = art.imageFit === 'contain';
           html += `
             <article onclick="openArticleModal('${escapeAttr(art.id)}')"
               class="group cursor-pointer bg-white border border-stone-200 rounded-sm overflow-hidden hover:border-stone-400 transition-colors flex flex-col justify-between">
               <div>
-                <div class="h-44 overflow-hidden bg-stone-200">
+                <div class="${isContain ? 'h-56 bg-[#090d1a]' : 'h-44 bg-stone-200'} overflow-hidden">
                   <img src="${escapeAttr(art.imageUrl)}" alt="${escapeAttr(art.title)}"
-                    class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                    class="w-full h-full ${isContain ? 'object-contain' : 'object-cover'} group-hover:scale-[1.03] transition-transform duration-500" />
                 </div>
                 <div class="p-5">
                   <div class="text-[11px] font-bold uppercase tracking-widest text-press-red">
@@ -1698,8 +1702,12 @@
       document.getElementById('modalArticleAuthor').textContent = art.author;
       document.getElementById('modalArticleRole').textContent = art.role || 'FLDL Contributor';
       document.getElementById('modalArticleMeta').textContent = `${art.publishedAt} • ${art.readTime}`;
-      document.getElementById('modalArticleImg').src = art.imageUrl;
-      document.getElementById('modalArticleImg').alt = art.title;
+      const modalImg = document.getElementById('modalArticleImg');
+      modalImg.src = art.imageUrl;
+      modalImg.alt = art.title;
+      modalImg.className = art.imageFit === 'contain'
+        ? 'w-full max-h-[28rem] object-contain bg-[#090d1a] rounded-sm border border-stone-200'
+        : 'w-full h-64 sm:h-80 object-cover rounded-sm border border-stone-200';
       document.getElementById('modalArticleCaption').textContent = art.imageCaption || '';
       document.getElementById('modalArticleBody').innerHTML = (art.body || [])
         .map(p => `<p>${escapeHtml(p)}</p>`)

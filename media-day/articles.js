@@ -44,8 +44,9 @@ window.FLDL_ARTICLES = [
     role: "Postseason Recap",
     publishedAt: "Monday Night • Post-Game",
     readTime: "4 min read",
-    imageUrl: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80",
-    imageCaption: "Thirty-four hundredths of a point separated #5 Tetty Beyda and #1 Quez when Week 16 went final.",
+    imageUrl: "./WhatsApp%20Image%202026-12-29%20at%2010.50.52%20AM.jpeg",
+    imageFit: "contain",
+    imageCaption: "The decisive moment: Jameson Williams's 6-yard Q4 rush (+0.6 pts) pushed #5 Tetty Beyda past #1 Quez, 135.84 to 135.50.",
     body: [
       "For fourteen weeks, Quez (dannycha & Taub) looked untouchable. At 11-3 with a league-leading 2,145.96 points for and a +499.88 scoring differential, the #1 seed even made an aggressive Week 16 move—sending 2027 3rd- and 4th-round picks to DraftJoshAllen.com for Tampa Bay's Sean Tucker, who immediately delivered 21.90 points in the flex alongside explosions from George Pickens (31.30) and Jaxon Smith-Njigba (27.20).",
       "And yet Quez fell by thirty-four hundredths of a point: 135.84 to 135.50.",
